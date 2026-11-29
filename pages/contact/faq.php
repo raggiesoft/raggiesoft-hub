@@ -83,6 +83,13 @@ $contactFaqItems = [
         'question' => 'Can I share RaggieSoft music and stories, or message the bands and characters?',
         'answerPlain' => 'Our stories and original music are shared openly under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), and commercial broadcast or sync licenses are available at https://corporate.raggiesoft.com/licensing/commercial. All bands on Engine Room Records and characters in Ocean View Archives are fictional creations and cannot reply to personal fan mail or grant in-character interviews.',
         'answerHtml' => 'Creative stories and music across RaggieSoft are published openly under <a href="https://corporate.raggiesoft.com/licensing" class="faq-inline-link">CC BY-SA 4.0</a> for everyday sharing (and code under the MIT License), while commercial broadcast, film, television, and game clearance is available through our <a href="https://corporate.raggiesoft.com/licensing/commercial" class="faq-inline-link">Commercial Licensing Portal</a>. All musical acts on Engine Room Records and all characters in Ocean View Archives are fictional works (<a href="/about/ai-disclaimer" class="faq-inline-link">read our AI &amp; Creative Disclaimer</a>), though readers, listeners, and app users are always welcome to write Michael directly at <a href="mailto:hello@michaelpragsdale.com?subject=RaggieSoft:%20Reader%20or%20Listener%20Note" class="faq-inline-link">hello@michaelpragsdale.com</a>!'
+    ],
+    [
+        'id' => 'faq-shared-pc-cleanup',
+        'icon' => 'ph-broom',
+        'question' => 'How do I remove leftover downloaded books or music on a shared computer if someone else uninstalled the app?',
+        'answerPlain' => 'Download our standalone RaggieSoft Cleanup utility at https://launcher.raggiesoft.com/cleanup. It runs directly without installing anything on your computer and removes leftover downloaded books, music packs, temporary caches, and broken shortcuts from your personal user account without requiring an administrator password.',
+        'answerHtml' => 'Grab our standalone <a href="https://launcher.raggiesoft.com/cleanup" class="faq-inline-link">RaggieSoft Cleanup utility on launcher.raggiesoft.com/cleanup</a>. It does not install anywhere&mdash;simply open the downloaded tool to remove leftover downloaded books, music albums, temporary caches, and broken shortcuts from your own user account (even without an administrator password), while keeping your personal bookmarks safe unless you choose to clear them too.'
     ]
 ];
 
