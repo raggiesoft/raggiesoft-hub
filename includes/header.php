@@ -114,7 +114,7 @@ $css_load_queue = [
     $cdn_root . "/common/vendor/daisyui/themes.css",
     $path_grid,
     $cdn_root . "/common/css/raggiesoft-logo.css",
-    $cdn_root . "/common/css/raggiesoft-network.css?v=20261129b"
+    $cdn_root . "/common/css/raggiesoft-network.css?v=20261202a"
 ];
 
 // 5. Critical Images (`<link rel="preload" as="image">`)
@@ -632,7 +632,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=<?php echo time(); ?>" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261129b" defer></script>    
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261202a" defer></script>    
     <style>
         .brand-font { font-family: <?php echo $brand_font_css; ?> !important; }
         
@@ -784,18 +784,23 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
         }
     }
 
-    /* Shrink navbar elements slightly on desktop to prevent wrapping */
+    /* Shrink navbar elements and vertical padding on desktop for a compact ~46px single-row header */
     @media (min-width: 768px) {
+        header > nav.navbar.sticky-top {
+            padding-top: 0.25rem !important;
+            padding-bottom: 0.25rem !important;
+            min-height: 2.85rem !important;
+        }
         .navbar-brand .brand-font {
-            font-size: 1.1rem !important;
+            font-size: 1.02rem !important;
         }
         .mobile-nav-menu .btn {
-            font-size: 0.85rem !important;
-            padding-left: 0.5rem !important;
-            padding-right: 0.5rem !important;
+            font-size: 0.82rem !important;
+            padding: 0.28rem 0.5rem !important;
+            min-height: 2rem !important;
         }
         .mobile-nav-menu {
-            gap: 0.25rem !important;
+            gap: 0.2rem !important;
         }
     }
 
