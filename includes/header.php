@@ -280,6 +280,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
             "https://backstage.raggiesoft.com",
             "https://waystation.raggiesoft.com",
             "https://jessica.raggiesoft.com",
+            "https://updates.raggiesoft.com",
             "https://michaelpragsdale.com",
             "https://github.com/raggiesoft"
         ]
@@ -958,6 +959,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
         <ul class="rs-network-links">
           <li><a href="https://raggiesoft.com"<?php echo !$isMemoriamRoute ? ' aria-current="page" class="is-active"' : ''; ?>>🌐 Hub</a></li>
           <li><a href="https://launcher.raggiesoft.com">🚀 Launcher</a></li>
+          <li><a href="https://updates.raggiesoft.com">📰 Updates</a></li>
           <li><a href="https://jessica.raggiesoft.com">🛡️ Jessica</a></li>
           <li><a href="https://nebulae.raggiesoft.com">🌌 Nebulae</a></li>
           <li><a href="https://music.raggiesoft.com">🎧 Music</a></li>
