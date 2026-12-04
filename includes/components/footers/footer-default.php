@@ -83,6 +83,7 @@
                 <h6 class="fw-bold mb-3">Explore</h6>
                 <ul class="nav flex-column small">
                     <li class="nav-item mb-2"><a href="https://books.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Ocean View Archives</a></li>
+                    <li class="nav-item mb-2"><a href="https://greatbeyond.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Great Beyond</a></li>
                     <li class="nav-item mb-2"><a href="https://crossroads.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Story Crossroads</a></li>
                     <li class="nav-item mb-2"><a href="https://cedarrun.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Cedar Run</a></li>
                     <li class="nav-item mb-2"><a href="https://backstage.raggiesoft.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Backstage</a></li>
