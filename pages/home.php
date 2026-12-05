@@ -81,8 +81,9 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         "url": "https://michaelpragsdale.com"
       },
       "sameAs": [
+        "https://raggiesoftstudio.com",
+        "https://raggiesoft.dev",
         "https://launcher.raggiesoft.com",
-        "https://a11y.raggiesoft.com",
         "https://music.raggiesoft.com",
         "https://books.raggiesoft.com",
         "https://crossroads.raggiesoft.com",
@@ -343,6 +344,9 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
                 <a href="https://michaelpragsdale.com" class="btn btn-primary btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
                     <i class="ph-duotone ph-user-focus" aria-hidden="true"></i> View Portfolio
                 </a>
+                <a href="https://raggiesoftstudio.com/" class="btn btn-neutral btn-outline btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
+                    <i class="ph-duotone ph-toolbox" aria-hidden="true"></i> RaggieSoft Studio
+                </a>
                 <a href="https://corporate.raggiesoft.com/" class="btn btn-neutral btn-outline btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
                     <i class="ph-duotone ph-building" aria-hidden="true"></i> RaggieSoft Media
                 </a>
@@ -536,12 +540,12 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           ],
           'secondaryButtons' => [
             [
-              'href' => 'https://a11y.raggiesoft.com/',
-              'text' => 'Accessibility Studio',
+              'href' => 'https://raggiesoftstudio.com/',
+              'text' => 'RaggieSoft Studio',
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
-              'icon' => 'ph-duotone ph-code-block'
+              'icon' => 'ph-duotone ph-toolbox'
             ],
             [
               'href' => 'https://storetrainer.raggiesoft.com/',

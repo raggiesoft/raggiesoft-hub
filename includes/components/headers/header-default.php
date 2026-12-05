@@ -80,6 +80,16 @@ $isContact     = str_starts_with($request_uri, '/contact');
         </a>
       </li>
       <li>
+        <a href="https://raggiesoftstudio.com/">
+          <i class="ph-duotone ph-toolbox text-success" aria-hidden="true"></i> RaggieSoft Studio (Software Suite)
+        </a>
+      </li>
+      <li>
+        <a href="https://raggiesoft.dev/">
+          <i class="ph-duotone ph-terminal-window text-primary" aria-hidden="true"></i> Open-Source Lab (raggiesoft.dev)
+        </a>
+      </li>
+      <li>
         <a href="https://michaelpragsdale.com/build-team">
           <i class="ph-duotone ph-users-three text-info" aria-hidden="true"></i> The Studio Family
         </a>
@@ -207,6 +217,16 @@ $isContact     = str_starts_with($request_uri, '/contact');
       </li>
       <li><hr class="my-1 border-base-300"></li>
       <li class="menu-title text-uppercase small fw-bold opacity-75">Infrastructure &amp; Software</li>
+      <li>
+        <a href="https://raggiesoftstudio.com/">
+          <i class="ph-duotone ph-toolbox text-primary" aria-hidden="true"></i> RaggieSoft Studio
+        </a>
+      </li>
+      <li>
+        <a href="https://raggiesoft.dev/">
+          <i class="ph-duotone ph-terminal-window text-success" aria-hidden="true"></i> Developer Hub (raggiesoft.dev)
+        </a>
+      </li>
       <li>
         <a href="https://corporate.raggiesoft.com/projects">
           <i class="ph-duotone ph-stack text-info" aria-hidden="true"></i> Open Source Projects Hub

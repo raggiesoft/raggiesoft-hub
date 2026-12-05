@@ -68,6 +68,8 @@
                 <ul class="nav flex-column small">
                     <li class="nav-item mb-2"><a href="https://stardust.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Stardust Engine</a></li>
                     <li class="nav-item mb-2"><a href="https://engineroom.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Engine Room Records</a></li>
+                    <li class="nav-item mb-2"><a href="https://raggiesoftstudio.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Studio</a></li>
+                    <li class="nav-item mb-2"><a href="https://raggiesoft.dev/" class="nav-link p-0 text-body-secondary">Open-Source Hub (raggiesoft.dev)</a></li>
                     <li class="nav-item mb-2"><a href="https://corporate.raggiesoft.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Media</a></li>
                     <li class="nav-item mb-2"><a href="https://nebulae.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Nebulae Observatory</a></li>
                     <li class="nav-item mb-2"><a href="https://waystation.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Uncharted Waystation</a></li>

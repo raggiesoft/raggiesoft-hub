@@ -125,6 +125,7 @@ $isDarkTheme = (isset($currentPageTheme) && in_array($currentPageTheme, ['dark',
                         <i class="ph-duotone ph-shopping-bag me-1" aria-hidden="true"></i>Official Store
                     </a>
                     
+                    <a href="https://raggiesoftstudio.com/" class="text-decoration-none link-body-emphasis me-3 hover-opacity fw-bold">RaggieSoft Studio</a>
                     <a href="https://corporate.raggiesoft.com/" class="text-decoration-none link-body-emphasis me-3 hover-opacity fw-bold">RaggieSoft Media</a>
                     <a href="https://corporate.raggiesoft.com/careers" class="text-decoration-none text-danger fw-bold me-3 hover-opacity">
                         <i class="ph-duotone ph-shield-warning me-1" aria-hidden="true"></i>Careers (Fraud Alert)
