@@ -618,7 +618,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
                 <i class="ph-duotone ph-compass-rose me-1 text-primary" aria-hidden="true"></i>The Uncharted Waystation (Global Directory)
               </h3>
               <p class="small text-body-secondary mb-0">
-                Looking for every destination across RaggieSoft&mdash;including <em>Cedar Run</em>, <em>Nebulae: Caelum-IV</em>, the <em>Lore Encyclopedia</em>, <em>The Stardust Engine</em>, and more? Visit Nolan &amp; Gwen Lennox&rsquo;s searchable portal map in one central place.
+                Looking for every destination across RaggieSoft&mdash;including <em>Cedar Run</em>, <em>Nebulae: Caelum-IV</em>, the <em>Lore Encyclopedia</em>, <em>The Stardust Engine</em>, and more? Visit Nolan &amp; Gwen Lennox and Mallory Walsh&rsquo;s searchable portal map in one central place.
               </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
