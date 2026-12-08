@@ -194,11 +194,12 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <meta property="og:type" content="<?php echo htmlspecialchars($resolvedOgType); ?>">
     <meta property="og:site_name" content="RaggieSoft">
     <meta property="og:locale" content="en_US">
+    <meta property="og:logo" content="<?php echo htmlspecialchars($cdn_root . '/common/images/favicons/web-app-manifest-512x512.png'); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($resolvedOgTitle); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($resolvedOgDesc); ?>">
     <meta property="og:image" content="<?php echo htmlspecialchars($resolvedOgImage); ?>">
     <meta property="og:image:secure_url" content="<?php echo htmlspecialchars($resolvedOgImage); ?>">
-    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:type" content="<?php echo str_ends_with(strtolower($resolvedOgImage), '.png') ? 'image/png' : 'image/jpeg'; ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="<?php echo htmlspecialchars($resolvedOgImageAlt); ?>">
