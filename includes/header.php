@@ -126,7 +126,7 @@ $css_load_queue = [
     $cdn_root . "/common/vendor/daisyui/themes.css",
     $path_grid,
     $cdn_root . "/common/css/raggiesoft-logo.css",
-    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213b"
+    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213d"
 ];
 
 // 5. Critical Images (`<link rel="preload" as="image">`)
@@ -665,9 +665,9 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,400&family=M+PLUS+Rounded+1c:wght@400;700&family=Titillium+Web:wght@400;700&display=swap" rel="stylesheet">
 
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=<?php echo time(); ?>" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213d" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213c" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213d" defer></script>
     <script>
     // =========================================================================
     // CROSS-DOMAIN LANGUAGE PREFERENCE SYNC (`raggiesoft.com` <-> `valdaura.` <-> `pieralta.`)
