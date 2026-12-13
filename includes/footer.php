@@ -120,10 +120,10 @@ $isDarkTheme = (isset($currentPageTheme) && in_array($currentPageTheme, ['dark',
                     </div>
                 </div>
                 <div class="col-lg-6 text-center text-lg-end small mt-2 mt-lg-0">
-                    <?php /* `rel="noopener"` prevents newly opened external tabs (`target="_blank"`) from accessing `window.opener` */ ?>
-                    <a href="https://store.raggiesoft.com/" target="_blank" rel="noopener" class="text-decoration-none link-body-emphasis fw-bold me-3 hover-opacity">
-                        <i class="ph-duotone ph-shopping-bag me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('footer.officialStore')); ?>
-                    </a>
+                    <?php /* Storefront badge muted while `store.raggiesoft.com` is in Coming Soon mode */ ?>
+                    <span class="text-body-secondary fw-semibold me-3" title="Merchandise &amp; archive storefront is currently in Coming Soon mode">
+                        <i class="ph-duotone ph-shopping-bag me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('footer.officialStore')); ?> <span class="opacity-75">(Coming Soon)</span>
+                    </span>
                     
                     <a href="https://raggiesoftstudio.com/" class="text-decoration-none link-body-emphasis me-3 hover-opacity fw-bold">RaggieSoft Studio</a>
                     <a href="https://corporate.raggiesoft.com/" class="text-decoration-none link-body-emphasis me-3 hover-opacity fw-bold">RaggieSoft Media</a>
