@@ -4,12 +4,18 @@
  * READ-ALONG TEACHING GUIDE (100-LEVEL COURSE EDITION)
  * ============================================================================
  * File: /pages/home.php
- * Role: Root Homepage View ("The Global Y-Junction" — `https://raggiesoft.com/`)
- * Route Manifest: `/data/routes/core.json` -> `"/"` (`"view": "pages/home"`)
+ * Role: Multilingual Root Homepage View ("The Global Y-Junction" — `https://raggiesoft.com/`)
+ * Route Manifests:
+ *   - `/data/routes/core.json` -> `"/"` (`"view": "pages/home"`)
+ *   - `/data/routes/locales.json` -> `"/x-valdauran"`, `"/fr-ca"`, `"/en-gb"`,
+ *     `"/en-ca"`, `"/de"`, `"/fr"`, `"/cs"`, `"/la"` (`"view": "pages/home"`)
  *
  * WHAT THIS FILE DOES (PLAIN-ENGLISH OVERVIEW):
  * Serves the front door of the entire RaggieSoft ecosystem (`https://raggiesoft.com/`)
- * inside `<main id="main-content">`:
+ * inside `<main id="main-content">`, localized across all **9 Valdaura-ecosystem
+ * languages** (`en-us`, `x-valdauran`, `fr-ca`, `en-gb`, `en-ca`, `de`, `fr`, `cs`, `la`)
+ * and synchronized bidirectionally with `valdaura.raggiesoft.com` and
+ * `pieralta.raggiesoft.com`:
  *   1. Y-Junction Split Hero (`<section class="split-hero-container">`): Lets
  *      visitors immediately choose between Michael P. Ragsdale's professional
  *      engineering portfolio ("The Architect" -> `michaelpragsdale.com`) and
@@ -23,92 +29,30 @@
  *        *"Remembering Sir Patrick Stewart (1940–2026)"* (previewable via `?tribute=preview`).
  *   3. AI Transparency Notice (`role="alert"`): Prominent disclosure linking to
  *      `/about/ai-disclaimer`.
- *   4. Global Subdomain Constellations Grid (`<section id="network-spokes">`):
- *      Loops through `$constellations` with `foreach` and passes each entry as
- *      `$props` into the reusable `includes/components/card.php` component!
+ *   4. Multilingual World Spotlight (`<section id="valdaura-multilingual-spotlight">`):
+ *      Explains WHY RaggieSoft speaks nine languages—connecting Ben, Lucy, Maggie,
+ *      and Grace in Virginia Beach and Grand-maman Colette & Josée Thibault in
+ *      Sherbrooke, Québec to *Republica de Valdaura* and *Castèld de Pieralta*—with:
+ *        - A 1-click 9-flag instant language switcher bar synced across all three sites
+ *        - Three illustrated cards linking directly to **The Book** (*The Keys to Pieralta*),
+ *          **The Country** (*Republica de Valdaura* + *Lexicòn Valdauràn*), and
+ *          **The Castle** (*Castèld de Pieralta* & Checkpoint Delta Museum).
+ *   5. Global Subdomain Constellations Grid (`<section id="network-spokes">`):
+ *      Renders the 4 core RaggieSoft front-door pillars via `includes/components/card.php`,
+ *      followed by *The Uncharted Waystation* (Global Directory), *Jessica's Study*
+ *      (Behind the Scenes), and the `CC BY-SA 4.0 & MIT` Open Culture banner.
  *
  * INPUTS:
- * - `$cdnBaseUrl` (from `amanda/elara.php`).
- * - Optional `$_GET['holiday']` / `$_GET['rs_holiday']` query parameter (`preview` / `off`).
- *
- * OUTPUT PRODUCED:
- * - WCAG 2.1 AA high-contrast homepage HTML fragment + Schema.org JSON-LD.
+ * - `$cdnBaseUrl` (from `amanda/elara.php`) and `rsHubT()` / `rsHubHref()` /
+ *   `rsHubSisterPortalHref()` from `includes/i18n/hub-locales.php`.
  * ============================================================================
- *
- * RaggieSoft.com - The Global Y-Junction (Root Domain)
- *
- * ARCHITECTURE & CONTEXT:
- * This is the central hub for the entire RaggieSoft network. It acts as a "Y-Junction",
- * allowing the visitor to route between the professional/technical side (The Architect)
- * and the creative/narrative side (Creative Works).
- *
- * Below the Y-Junction split hero, the "Global Subdomain Constellations" directory renders
- * a responsive multi-column grid of DaisyUI 5 (`.card`) cards
- * consolidated to match the top-level RaggieSoft Network Menu (Nebulae, Books, Engine Room,
- * Lore, Corporate, StoreTrainer, Michael P. Ragsdale) plus The DevOps Family. Every card
- * displays the destination property's 16:9 OpenGraph (`og:image`) social preview banner.
- *
- * UI/UX & ACCESSIBILITY ARCHITECTURE (WCAG 2.1 AA / Section 508):
- * - Employs a `.split-hero-container` explicitly scoped with `data-theme="dark"` and `data-bs-theme="dark"`
- *   so that DaisyUI `.btn` components and text inside the dark hero panes always
- *   maintain >= 7:1 contrast regardless of whether the visitor's OS is in Light or Dark mode.
- * - Uses a discoverable, responsive 4-column desktop / 2-column tablet / 1-column mobile
- *   grid of `.card` components (replacing the retired horizontal scroll container).
- * - Respects `prefers-reduced-motion: reduce`, disabling hover zoom, flex expansion, and card
- *   lift animations when reduced motion is requested.
- * - Includes a Schema.org JSON-LD payload for SEO organization and website linking.
  */
 
-$pageTitle = "RaggieSoft™ | The Central Hub";
+$rsHomeLocale = rsHubActiveLocale();
+$rsHomeLocaleDef = rsHubActiveLocaleDef();
+$rsHomeAllLocales = rsHubLocaleDefinitions();
+$pageTitle = rsHubT('meta.pageTitle');
 ?>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://raggiesoft.com/#organization",
-      "name": "RaggieSoft",
-      "url": "https://raggiesoft.com/",
-      "logo": "<?php echo $cdnBaseUrl; ?>/common/logos/raggiesoft-logo.png",
-      "description": "The central hub for the code, music, and narrative universes of Michael P. Ragsdale.",
-      "founder": {
-        "@type": "Person",
-        "@id": "https://michaelpragsdale.com/#michael-ragsdale",
-        "name": "Michael P. Ragsdale",
-        "url": "https://michaelpragsdale.com"
-      },
-      "sameAs": [
-        "https://raggiesoftstudio.com",
-        "https://raggiesoft.dev",
-        "https://launcher.raggiesoft.com",
-        "https://music.raggiesoft.com",
-        "https://books.raggiesoft.com",
-        "https://crossroads.raggiesoft.com",
-        "https://cedarrun.raggiesoft.com",
-        "https://stardust.raggiesoft.com",
-        "https://engineroom.raggiesoft.com",
-        "https://lore.raggiesoft.com",
-        "https://backstage.raggiesoft.com",
-        "https://nebulae.raggiesoft.com",
-        "https://corporate.raggiesoft.com",
-        "https://storetrainer.raggiesoft.com",
-        "https://waystation.raggiesoft.com",
-        "https://jessica.raggiesoft.com",
-        "https://michaelpragsdale.com"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://raggiesoft.com/#website",
-      "url": "https://raggiesoft.com/",
-      "name": "RaggieSoft",
-      "publisher": {"@id": "https://raggiesoft.com/#organization"}
-    }
-  ]
-}
-</script>
 
 <style>
     /* ==========================================================================
@@ -234,7 +178,90 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
     }
 
     /* ==========================================================================
-     * 2. GLOBAL SUBDOMAIN CONSTELLATIONS (DaisyUI .card Responsive Grid)
+     * 2. VALDAURA MULTILINGUAL WORLD SPOTLIGHT (Light & Dark >= 4.5:1 Contrast)
+     * ========================================================================== */
+    .rs-valdaura-spotlight-shell {
+        border-radius: 1rem;
+        border: 1px solid rgba(29, 79, 145, 0.28);
+        background: linear-gradient(180deg, rgba(29, 79, 145, 0.06) 0%, rgba(240, 180, 41, 0.05) 100%);
+    }
+
+    [data-bs-theme="dark"] .rs-valdaura-spotlight-shell {
+        border-color: rgba(125, 211, 252, 0.32);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(23, 37, 84, 0.48) 100%);
+    }
+
+    .rs-valdaura-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background-color: #1d4f91;
+        color: #ffffff;
+    }
+
+    [data-bs-theme="dark"] .rs-valdaura-eyebrow {
+        background-color: #1e3a8a;
+        color: #fef08a;
+        border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    .rs-valdaura-flag-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    .rs-valdaura-flag-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.42rem 0.75rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.83rem;
+        font-weight: 600;
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        border: 1px solid rgba(100, 116, 139, 0.38);
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .rs-valdaura-flag-pill:hover,
+    .rs-valdaura-flag-pill:focus-visible {
+        border-color: #1d4f91;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(29, 79, 145, 0.16);
+    }
+
+    [data-bs-theme="dark"] .rs-valdaura-flag-pill:hover,
+    [data-bs-theme="dark"] .rs-valdaura-flag-pill:focus-visible {
+        border-color: #7dd3fc;
+        box-shadow: 0 4px 12px rgba(56, 189, 248, 0.18);
+    }
+
+    .rs-valdaura-flag-pill.is-active {
+        background-color: #1d4f91;
+        color: #ffffff;
+        border-color: #1d4f91;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(29, 79, 145, 0.26);
+    }
+
+    [data-bs-theme="dark"] .rs-valdaura-flag-pill.is-active {
+        background-color: #2563eb;
+        color: #ffffff;
+        border-color: #93c5fd;
+    }
+
+    /* ==========================================================================
+     * 3. GLOBAL SUBDOMAIN CONSTELLATIONS (DaisyUI .card Responsive Grid)
      * ========================================================================== */
     .constellation-grid-row {
         --rg-gutter-x: 1.5rem;
@@ -259,9 +286,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         box-shadow: 0 12px 28px rgba(56, 189, 248, 0.14);
     }
 
-    /* WCAG 2.1 AA High-Contrast Category Pill Badge (>= 8.5:1 in both Light & Dark Mode).
-       `height: auto !important` overrides DaisyUI 5's fixed 24px `.badge` height so wrapped
-       or zoomed labels never spill outside the pill border! */
+    /* WCAG 2.1 AA High-Contrast Category Pill Badge (>= 8.5:1 in both Light & Dark Mode) */
     .constellation-stack-badge {
         display: inline-flex;
         align-items: center;
@@ -296,7 +321,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         }
     }
 
-    /* Responsive 4-column XL layout for the 8 Constellation Cards (2 clean rows of 4 on desktop) */
+    /* Responsive 4-column XL layout for the 4 Front-Door Constellation Cards */
     @media (min-width: 1200px) {
         .col-xl-3-constellation {
             flex: 0 0 auto;
@@ -309,6 +334,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         .split-pane,
         .pane-bg,
         .pane-overlay,
+        .rs-valdaura-flag-pill,
         .card.constellation-wa-card {
             transition: none !important;
             transform: none !important;
@@ -324,7 +350,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
     }
 </style>
 
-<?php /* SECTION 1: Y-Junction Split Hero (`aria-label="Main Navigation Routing"` names this `<section>` region for screen readers; `data-bs-theme="dark"` locks >= 7:1 dark-surface contrast even when OS Light Mode is active) */ ?>
+<?php /* SECTION 1: Y-Junction Split Hero (`data-bs-theme="dark"` locks >= 7:1 dark-surface contrast even when OS Light Mode is active) */ ?>
 <section class="split-hero-container w-100 wa-dark" data-bs-theme="dark" aria-label="Main Navigation Routing">
     
     <?php /* Left/Top Pane: "The Architect" -> Professional Engineering Portfolio & RaggieSoft Media */ ?>
@@ -334,20 +360,20 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         
         <div class="pane-content d-flex flex-column align-items-center h-100 justify-content-center">
             <img src="<?php echo $cdnBaseUrl; ?>/raggiesoft-corporate/images/logos/logo-michael.png" alt="Michael P. Ragsdale" class="rounded-circle border border-primary border-3 pane-avatar mb-3">
-            <h1 class="display-4 fw-bold text-uppercase brand-font hero-title mb-2">The Architect</h1>
-            <h2 class="h5 hero-subtitle-architect mb-4 text-uppercase">Infrastructure &amp; Operations</h2>
+            <h1 class="display-4 fw-bold text-uppercase brand-font hero-title mb-2"><?php echo htmlspecialchars(rsHubT('hero.archTitle')); ?></h1>
+            <h2 class="h5 hero-subtitle-architect mb-4 text-uppercase"><?php echo htmlspecialchars(rsHubT('hero.archSub')); ?></h2>
             <p class="lead hero-lead mb-4">
-                Systems architecture, open-source development, and the professional portfolio of Michael P. Ragsdale.
+                <?php echo htmlspecialchars(rsHubT('hero.archLead')); ?>
             </p>
             <div class="d-flex flex-wrap gap-3 justify-content-center mt-auto">
                 <a href="https://michaelpragsdale.com" class="btn btn-primary btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
-                    <i class="ph-duotone ph-user-focus" aria-hidden="true"></i> View Portfolio
+                    <i class="ph-duotone ph-user-focus" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('hero.archBtnPortfolio')); ?>
                 </a>
                 <a href="https://raggiesoftstudio.com/" class="btn btn-neutral btn-outline btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
-                    <i class="ph-duotone ph-toolbox" aria-hidden="true"></i> RaggieSoft Studio
+                    <i class="ph-duotone ph-toolbox" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('hero.archBtnStudio')); ?>
                 </a>
                 <a href="https://corporate.raggiesoft.com/" class="btn btn-neutral btn-outline btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
-                    <i class="ph-duotone ph-building" aria-hidden="true"></i> RaggieSoft Media
+                    <i class="ph-duotone ph-building" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('hero.archBtnMedia')); ?>
                 </a>
             </div>
         </div>
@@ -360,17 +386,17 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         
         <div class="pane-content d-flex flex-column align-items-center h-100 justify-content-center">
             <img src="<?php echo $cdnBaseUrl; ?>/raggiesoft-lore/family/images/logos/logo-family.png" alt="Michael and Paige" class="rounded-circle border border-danger border-3 pane-avatar mb-3">
-            <h1 class="display-4 fw-bold text-uppercase brand-font hero-title mb-2">Creative Works</h1>
-            <h2 class="h5 hero-subtitle-creative mb-4 text-uppercase">Music &amp; Narrative Lore</h2>
+            <h1 class="display-4 fw-bold text-uppercase brand-font hero-title mb-2"><?php echo htmlspecialchars(rsHubT('hero.creativeTitle')); ?></h1>
+            <h2 class="h5 hero-subtitle-creative mb-4 text-uppercase"><?php echo htmlspecialchars(rsHubT('hero.creativeSub')); ?></h2>
             <p class="lead hero-lead mb-4">
-                100% independent audio production and CC BY-SA 4.0 literary universes managed via private imprints.
+                <?php echo htmlspecialchars(rsHubT('hero.creativeLead')); ?>
             </p>
             <div class="d-flex flex-wrap gap-3 justify-content-center mt-auto">
                 <a href="https://engineroom.raggiesoft.com/" class="btn btn-error btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
-                    <i  class="ph-duotone ph-disc"></i> Engine Room Records
+                    <i class="ph-duotone ph-disc" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('hero.creativeBtnMusic')); ?>
                 </a>
                 <a href="https://books.raggiesoft.com/" class="btn btn-neutral btn-outline btn-lg rounded-0 fw-bold px-4 shadow-sm text-uppercase">
-                    <i  class="ph-duotone ph-bank"></i> Ocean View Archives
+                    <i class="ph-duotone ph-bank" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('hero.creativeBtnBooks')); ?>
                 </a>
             </div>
         </div>
@@ -385,15 +411,8 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
      * 1. Initial 30-Day Tribute Window: Active through `2026-11-28`.
      * 2. Quiet 24-Hour Annual Return (`'remembrance'`):
      *    - One-time 1st anniversary of his passing on `2027-10-28`.
-     *    - Every summer on his birthday, `July 13` (`2027+`), celebrating his life
-     *      and the weeknight family television spark behind RaggieSoft's cosmic works.
+     *    - Every summer on his birthday, `July 13` (`2027+`).
      *    - Previewable anytime in a single tab via `?tribute=preview`.
-     *
-     * TEACHING NOTE ON `DateTimeImmutable` & `DateTimeZone`:
-     * Servers in the cloud often run in `UTC` time, which rolls over to "tomorrow"
-     * at 7:00 PM EST! Explicitly passing `new DateTimeZone('America/New_York')` to
-     * `DateTimeImmutable` guarantees that every 24-hour tribute window begins and
-     * ends at exact Eastern Time midnight regardless of the Linux server's clock.
      */
     $rsEasternTz = new DateTimeZone('America/New_York');
     $rsEasternNow = new DateTimeImmutable('now', $rsEasternTz);
@@ -415,8 +434,8 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         }
     }
     $rsMemoriamEyebrow = ($rsMemoriamPhase === 'initial')
-        ? 'Second Star to the Right &bull; In Memoriam (1940&ndash;2026)'
-        : 'Second Star to the Right &bull; Remembering Sir Patrick Stewart (1940&ndash;2026)';
+        ? rsHubT('alerts.memoriamEyebrowInitial')
+        : rsHubT('alerts.memoriamEyebrowRemember');
 
     if ($rsMemoriamPhase !== null):
     ?>
@@ -425,15 +444,15 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         <div class="card-body py-3 px-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div>
                 <div class="small fw-bold text-uppercase mb-1" style="color: #fde68a; letter-spacing: 0.06em;">
-                    <i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i> <?php echo $rsMemoriamEyebrow; ?>
+                    <i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i> <?php echo htmlspecialchars($rsMemoriamEyebrow); ?>
                 </div>
                 <p class="mb-0 small" style="color: #e2e8f0;">
-                    Remembering <strong>Sir Patrick Stewart</strong> (July 13, 1940 &ndash; October 28, 2026)&mdash;the Captain of the <em>NCC-1701-D</em> who taught a kid watching weeknight television with his family to look up at the cosmos and wonder what is out there, inspiring <strong>The Stardust Engine</strong>, <em>&ldquo;Escape Velocity (Ad Astra),&rdquo;</em> and <em>The Twin Moons</em>.
+                    <?php echo htmlspecialchars(rsHubT('alerts.memoriamBody')); ?>
                 </p>
             </div>
             <div class="flex-shrink-0">
-                <a href="/in-memoriam" class="btn btn-warning btn-sm fw-bold text-nowrap">
-                    <i class="ph-duotone ph-book-open-text me-1" aria-hidden="true"></i> Read Creator&rsquo;s Tribute
+                <a href="<?php echo htmlspecialchars(rsHubHref('/in-memoriam')); ?>" class="btn btn-warning btn-sm fw-bold text-nowrap">
+                    <i class="ph-duotone ph-book-open-text me-1" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('alerts.memoriamCta')); ?>
                 </a>
             </div>
         </div>
@@ -444,34 +463,191 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
     <div role="alert" class="alert alert-info shadow-sm rounded-0 d-flex align-items-start gap-3">
         <i class="ph-duotone ph-robot text-primary fs-3 shrink-0 mt-1" aria-hidden="true"></i>
         <div>
-            <h2 class="alert-heading h6 fw-bold mb-1 text-uppercase letter-spacing-1 text-body">Transparency Notice</h2>
+            <h2 class="alert-heading h6 fw-bold mb-1 text-uppercase letter-spacing-1 text-body"><?php echo htmlspecialchars(rsHubT('alerts.aiHeading')); ?></h2>
             <p class="mb-0 small text-body">
-                RaggieSoft&trade; is a multimedia storytelling and world-building project. Certain music, artwork, and narrative elements across this network are created with the assistance of Artificial Intelligence. 
-                <a href="/about/ai-disclaimer" class="fw-bold text-primary border-bottom border-primary text-decoration-none">Read the full AI Disclaimer.</a>
+                <?php echo htmlspecialchars(rsHubT('alerts.aiBody')); ?>
+                <a href="<?php echo htmlspecialchars(rsHubHref('/about/ai-disclaimer')); ?>" class="fw-bold text-primary border-bottom border-primary text-decoration-none"><?php echo htmlspecialchars(rsHubT('alerts.aiLink')); ?></a>
             </p>
         </div>
     </div>
 </div>
+
+<?php /* SECTION 2: MULTILINGUAL WORLD SPOTLIGHT — Why RaggieSoft Speaks 9 Languages (Book + Country + Castle) */ ?>
+<section id="valdaura-multilingual-spotlight" class="py-4 bg-body text-body" aria-labelledby="valdaura-spotlight-title">
+  <div class="container">
+    <div class="rs-valdaura-spotlight-shell p-4 p-lg-5 shadow-sm">
+      <div class="text-center mx-auto mb-4" style="max-width: 56rem;">
+        <div class="mb-2">
+          <span class="rs-valdaura-eyebrow">
+            <i class="ph-duotone ph-translate" aria-hidden="true"></i>
+            <?php echo htmlspecialchars(rsHubT('valdaura.eyebrow')); ?>
+          </span>
+        </div>
+        <h2 id="valdaura-spotlight-title" class="h3 fw-bold text-body mb-3">
+          <?php echo htmlspecialchars(rsHubT('valdaura.title')); ?>
+        </h2>
+        <p class="text-body mb-2" style="line-height: 1.65;">
+          <?php echo htmlspecialchars(rsHubT('valdaura.lead')); ?>
+        </p>
+        <p class="small text-body-secondary mb-0">
+          <?php echo htmlspecialchars(rsHubT('valdaura.OriginNote')); ?>
+        </p>
+      </div>
+
+      <?php /* 1-Click 9-Language Synchronized Bar (`raggiesoft.com` <-> `valdaura.raggiesoft.com` <-> `pieralta.raggiesoft.com`) */ ?>
+      <div class="mb-4 pb-3 border-bottom">
+        <p class="text-center small fw-bold text-uppercase text-body-secondary mb-2">
+          <i class="ph-duotone ph-arrows-left-right text-primary me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('valdaura.pickerHeading')); ?>
+        </p>
+        <div class="rs-valdaura-flag-bar" role="group" aria-label="<?php echo htmlspecialchars(rsHubT('meta.langMenuLabel')); ?>">
+          <?php foreach ($rsHomeAllLocales as $locCode => $locMeta): ?>
+            <?php
+              $isPillActive = ($locCode === $rsHomeLocale);
+              $pillHref = rsHubHref('/', $locCode, true);
+            ?>
+            <a
+              href="<?php echo htmlspecialchars($pillHref); ?>"
+              data-set-locale="<?php echo htmlspecialchars($locCode); ?>"
+              hreflang="<?php echo htmlspecialchars($locMeta['hreflang']); ?>"
+              lang="<?php echo htmlspecialchars($locMeta['htmlLang']); ?>"
+              <?php echo !empty($locMeta['suppressTranslate']) ? 'translate="no"' : ''; ?>
+              class="rs-valdaura-flag-pill<?php echo $isPillActive ? ' is-active' : ''; ?><?php echo !empty($locMeta['suppressTranslate']) ? ' notranslate' : ''; ?>"
+              <?php echo $isPillActive ? 'aria-current="true"' : ''; ?>
+            >
+              <?php echo rsHubFlagSvg($locCode); ?>
+              <span><?php echo htmlspecialchars($locMeta['nativeName']); ?></span>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <?php
+        // Three Illustrated Cards Highlighting:
+        //   1. The Novel (`https://books.raggiesoft.com/pieralta`)
+        //   2. The Country (`https://valdaura.raggiesoft.com` + `/learn/lexicon`)
+        //   3. The Castle (`https://pieralta.raggiesoft.com` + `/visit`)
+        $valdauraTriptych = [
+          [
+            'imgSrc' => $cdnBaseUrl . '/raggiesoft-books/images/scenes/pieralta/e004-c004-p001-four-cousins-ramparts.jpg',
+            'imgAlt' => 'Ben, Lucy, Maggie, and Grace on the sunlit ramparts of Castèld de Pieralta overlooking Valdaura',
+            'fallbackText' => 'The Keys to Pieralta',
+            'aspectRatio' => '16:9',
+            'badge' => rsHubT('valdaura.bookBadge'),
+            'title' => rsHubT('valdaura.bookTitle'),
+            'description' => htmlspecialchars(rsHubT('valdaura.bookDesc')),
+            'buttonProps' => [
+              'href' => 'https://books.raggiesoft.com/pieralta',
+              'text' => rsHubT('valdaura.bookPrimaryCta'),
+              'variant' => 'brand',
+              'icon' => 'ph-duotone ph-key',
+              'iconPosition' => 'before',
+              'fullWidth' => true
+            ],
+            'secondaryButtons' => [
+              [
+                'href' => 'https://backstage.raggiesoft.com/books/pieralta',
+                'text' => rsHubT('valdaura.bookSecondaryCta'),
+                'variant' => 'neutral',
+                'appearance' => 'outlined',
+                'size' => 'small',
+                'icon' => 'ph-duotone ph-film-slate'
+              ]
+            ]
+          ],
+          [
+            'imgSrc' => $cdnBaseUrl . '/raggiesoft-valdaura/images/og/valdaura-home.jpg',
+            'imgAlt' => 'Republica de Valdaura — Puont-Aurel and the Alpine Golden Valley',
+            'fallbackText' => 'Republica de Valdaura',
+            'aspectRatio' => '16:9',
+            'badge' => rsHubT('valdaura.countryBadge'),
+            'title' => rsHubT('valdaura.countryTitle'),
+            'titleLang' => 'x-valdauran',
+            'suppressTitleTranslate' => true,
+            'description' => htmlspecialchars(rsHubT('valdaura.countryDesc')),
+            'buttonProps' => [
+              'href' => rsHubSisterPortalHref('https://valdaura.raggiesoft.com'),
+              'text' => rsHubT('valdaura.countryPrimaryCta'),
+              'variant' => 'brand',
+              'icon' => 'ph-duotone ph-mountains',
+              'iconPosition' => 'before',
+              'fullWidth' => true
+            ],
+            'secondaryButtons' => [
+              [
+                'href' => rsHubSisterPortalHref('https://valdaura.raggiesoft.com', '/learn/lexicon'),
+                'text' => rsHubT('valdaura.countrySecondaryCta'),
+                'variant' => 'neutral',
+                'appearance' => 'outlined',
+                'size' => 'small',
+                'icon' => 'ph-duotone ph-translate'
+              ]
+            ]
+          ],
+          [
+            'imgSrc' => $cdnBaseUrl . '/raggiesoft-valdaura/images/og/pieralta-home.jpg',
+            'imgAlt' => 'Castèld de Pieralta ridge fortress above the Golden Valley of Valdaura',
+            'fallbackText' => 'Castèld de Pieralta',
+            'aspectRatio' => '16:9',
+            'badge' => rsHubT('valdaura.castleBadge'),
+            'title' => rsHubT('valdaura.castleTitle'),
+            'titleLang' => 'x-valdauran',
+            'suppressTitleTranslate' => true,
+            'description' => htmlspecialchars(rsHubT('valdaura.castleDesc')),
+            'buttonProps' => [
+              'href' => rsHubSisterPortalHref('https://pieralta.raggiesoft.com'),
+              'text' => rsHubT('valdaura.castlePrimaryCta'),
+              'variant' => 'danger',
+              'icon' => 'ph-duotone ph-castle-turret',
+              'iconPosition' => 'before',
+              'fullWidth' => true
+            ],
+            'secondaryButtons' => [
+              [
+                'href' => rsHubSisterPortalHref('https://pieralta.raggiesoft.com', '/visit'),
+                'text' => rsHubT('valdaura.castleSecondaryCta'),
+                'variant' => 'neutral',
+                'appearance' => 'outlined',
+                'size' => 'small',
+                'icon' => 'ph-duotone ph-person-arms-spread'
+              ]
+            ]
+          ]
+        ];
+      ?>
+
+      <div class="row constellation-grid-row justify-content-center">
+        <?php foreach ($valdauraTriptych as $triptychProps): ?>
+          <div class="col-12 col-lg-4 d-flex">
+            <?php
+              $props = $triptychProps;
+              include __DIR__ . '/../includes/components/card.php';
+            ?>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="network-spokes" class="py-5 bg-body text-body" aria-labelledby="spokes-title">
   <div class="container">
     
     <div class="text-center border-bottom pb-3 mb-4">
         <h2 id="spokes-title" class="h4 fw-bold text-uppercase text-body mb-1">
-            <i class="ph-duotone ph-compass me-2 text-primary" aria-hidden="true"></i>Start Exploring RaggieSoft
+            <i class="ph-duotone ph-compass me-2 text-primary" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('spokes.heading')); ?>
         </h2>
         <p class="small text-body-secondary mb-0">
-            Jump straight into our books, original music, or desktop apps&mdash;or visit our single Global Directory and Behind-the-Scenes Story Guide below.
+            <?php echo htmlspecialchars(rsHubT('spokes.sub')); ?>
         </p>
     </div>
 
     <?php
       /**
        * DRY Front-Door Homepage Pillars (4 Focused Entry Doors -> 1 Clean Row of 4 on XL Desktop):
-       * Instead of duplicating the 16-property A-Z directory here, `raggiesoft.com` serves as
-       * a clean, welcoming front door with 4 core pillars + 2 dedicated DRY gateways:
-       *   - Global Directory & 404 Wayfinder -> `https://waystation.raggiesoft.com/realms`
-       *   - The Story Behind Every Project   -> `https://jessica.raggiesoft.com`
+       *   - Novels & Story Crossroads (`https://books.raggiesoft.com`)
+       *   - Original Music & Lyrics (`https://music.raggiesoft.com`)
+       *   - RaggieSoft Launcher (`https://launcher.raggiesoft.com`)
+       *   - Creator Portfolio & Licensing (`https://michaelpragsdale.com`)
        */
       $constellations = [
         [
@@ -479,12 +655,12 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'imgAlt' => 'Ocean View Archives Book Reader and RaggieSoft Story Crossroads',
           'fallbackText' => 'Novels & Story Crossroads',
           'aspectRatio' => '16:9',
-          'badge' => 'Books & Interactive Fiction',
-          'title' => 'Read Novels & Crossroads',
-          'description' => 'Read full-length contemporary and cosmic novels in Ocean View Archives or choose your own coequal path in RaggieSoft Story Crossroads—always free and ad-free.',
+          'badge' => rsHubT('spokes.booksBadge'),
+          'title' => rsHubT('spokes.booksTitle'),
+          'description' => htmlspecialchars(rsHubT('spokes.booksDesc')),
           'buttonProps' => [
             'href' => 'https://books.raggiesoft.com/',
-            'text' => 'Open Book Reader',
+            'text' => rsHubT('spokes.booksBtn'),
             'variant' => 'brand',
             'icon' => 'ph-duotone ph-book-open',
             'iconPosition' => 'before',
@@ -493,7 +669,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'secondaryButtons' => [
             [
               'href' => 'https://crossroads.raggiesoft.com/',
-              'text' => 'Story Crossroads',
+              'text' => rsHubT('spokes.booksSec1'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -501,7 +677,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
             ],
             [
               'href' => 'https://backstage.raggiesoft.com/',
-              'text' => 'Backstage Extras',
+              'text' => rsHubT('spokes.booksSec2'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -514,12 +690,12 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'imgAlt' => 'Engine Room Records and The Listening Room',
           'fallbackText' => 'Engine Room Records',
           'aspectRatio' => '16:9',
-          'badge' => 'Original Music & Lyrics',
-          'title' => 'Stream Music & Lyrics',
-          'description' => 'Stream full albums across seven original bands—from 1980s synth-rock to acoustic folk and winter symphonies—with synchronized sing-along lyrics in The Listening Room.',
+          'badge' => rsHubT('spokes.musicBadge'),
+          'title' => rsHubT('spokes.musicTitle'),
+          'description' => htmlspecialchars(rsHubT('spokes.musicDesc')),
           'buttonProps' => [
             'href' => 'https://music.raggiesoft.com/',
-            'text' => 'Open Listening Room',
+            'text' => rsHubT('spokes.musicBtn'),
             'variant' => 'danger',
             'icon' => 'ph-duotone ph-headphones',
             'iconPosition' => 'before',
@@ -528,7 +704,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'secondaryButtons' => [
             [
               'href' => 'https://engineroom.raggiesoft.com/',
-              'text' => 'Meet All 7 Bands',
+              'text' => rsHubT('spokes.musicSec1'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -536,7 +712,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
             ],
             [
               'href' => 'https://stardust.raggiesoft.com/',
-              'text' => 'Stardust Engine',
+              'text' => rsHubT('spokes.musicSec2'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -549,12 +725,12 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'imgAlt' => 'RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer',
           'fallbackText' => 'RaggieSoft Launcher',
           'aspectRatio' => '16:9',
-          'badge' => 'Desktop App Suite',
-          'title' => 'RaggieSoft Launcher',
-          'description' => 'Enjoy Book Reader, The Listening Room, Backstage, and StoreTrainer offline on your computer from one calm, account-free desktop home with easy one-click updates.',
+          'badge' => rsHubT('spokes.appsBadge'),
+          'title' => rsHubT('spokes.appsTitle'),
+          'description' => htmlspecialchars(rsHubT('spokes.appsDesc')),
           'buttonProps' => [
             'href' => 'https://launcher.raggiesoft.com/',
-            'text' => 'Explore Desktop Apps',
+            'text' => rsHubT('spokes.appsBtn'),
             'variant' => 'brand',
             'icon' => 'ph-duotone ph-rocket-launch',
             'iconPosition' => 'before',
@@ -563,7 +739,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'secondaryButtons' => [
             [
               'href' => 'https://raggiesoftstudio.com/',
-              'text' => 'RaggieSoft Studio',
+              'text' => rsHubT('spokes.appsSec1'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -571,7 +747,7 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
             ],
             [
               'href' => 'https://storetrainer.raggiesoft.com/',
-              'text' => 'StoreTrainer',
+              'text' => rsHubT('spokes.appsSec2'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -584,12 +760,12 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'imgAlt' => 'Michael P. Ragsdale Portfolio and RaggieSoft Media Licensing',
           'fallbackText' => 'Portfolio & Licensing',
           'aspectRatio' => '16:9',
-          'badge' => 'Portfolio & Open Culture',
-          'title' => 'Portfolio & Licensing',
-          'description' => 'Explore founder Michael P. Ragsdale’s professional portfolio and resume alongside Creative Commons open-culture and commercial licensing details.',
+          'badge' => rsHubT('spokes.portBadge'),
+          'title' => rsHubT('spokes.portTitle'),
+          'description' => htmlspecialchars(rsHubT('spokes.portDesc')),
           'buttonProps' => [
             'href' => 'https://michaelpragsdale.com',
-            'text' => 'Creator Portfolio',
+            'text' => rsHubT('spokes.portBtn'),
             'variant' => 'brand',
             'icon' => 'ph-duotone ph-briefcase',
             'iconPosition' => 'before',
@@ -598,15 +774,15 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
           'secondaryButtons' => [
             [
               'href' => 'https://corporate.raggiesoft.com/',
-              'text' => 'RaggieSoft Media',
+              'text' => rsHubT('spokes.portSec1'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
               'icon' => 'ph-duotone ph-bank'
             ],
             [
-              'href' => '/about/family',
-              'text' => 'Studio Family',
+              'href' => rsHubHref('/about/family'),
+              'text' => rsHubT('spokes.portSec2'),
               'variant' => 'neutral',
               'appearance' => 'outlined',
               'size' => 'small',
@@ -635,20 +811,20 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         <div class="card constellation-wa-card bg-base-200 border border-base-300 shadow-sm w-100">
           <div class="card-body d-flex flex-column justify-content-between gap-3">
             <div>
-              <span class="constellation-stack-badge mb-2">Global Directory &bull; Search All 17 Portals</span>
+              <span class="constellation-stack-badge mb-2"><?php echo htmlspecialchars(rsHubT('spokes.wayBadge')); ?></span>
               <h3 class="h5 fw-bold mb-2 text-body">
-                <i class="ph-duotone ph-compass-rose me-1 text-primary" aria-hidden="true"></i>The Uncharted Waystation (Global Directory)
+                <i class="ph-duotone ph-compass-rose me-1 text-primary" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('spokes.wayTitle')); ?>
               </h3>
               <p class="small text-body-secondary mb-0">
-                Looking for every destination across RaggieSoft&mdash;including <em>Cedar Run</em>, <em>Nebulae: Caelum-IV</em>, the <em>Lore Encyclopedia</em>, <em>The Stardust Engine</em>, and more? Visit Nolan &amp; Gwen Lennox and Mallory Walsh&rsquo;s searchable portal map in one central place.
+                <?php echo htmlspecialchars(rsHubT('spokes.wayDesc')); ?>
               </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
               <a href="https://waystation.raggiesoft.com/realms" class="btn btn-primary fw-bold">
-                <i class="ph-duotone ph-map-trifold me-1" aria-hidden="true"></i> Browse Global Directory
+                <i class="ph-duotone ph-map-trifold me-1" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.wayBtn1')); ?>
               </a>
               <a href="https://books.raggiesoft.com/waystation" class="btn btn-neutral btn-outline">
-                <i class="ph-duotone ph-book-open-text me-1" aria-hidden="true"></i> Read Waystation Novel
+                <i class="ph-duotone ph-book-open-text me-1" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.wayBtn2')); ?>
               </a>
             </div>
           </div>
@@ -659,20 +835,20 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
         <div class="card constellation-wa-card bg-base-200 border border-base-300 shadow-sm w-100">
           <div class="card-body d-flex flex-column justify-content-between gap-3">
             <div>
-              <span class="constellation-stack-badge mb-2">Behind the Scenes &bull; Why Each Project Exists</span>
+              <span class="constellation-stack-badge mb-2"><?php echo htmlspecialchars(rsHubT('spokes.jesBadge')); ?></span>
               <h3 class="h5 fw-bold mb-2 text-body">
-                <i class="ph-duotone ph-shield-check me-1 text-primary" aria-hidden="true"></i>Jessica&rsquo;s Study (The Story Behind the Projects)
+                <i class="ph-duotone ph-shield-check me-1 text-primary" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('spokes.jesTitle')); ?>
               </h3>
               <p class="small text-body-secondary mb-0">
-                Curious about the personal story behind every book, band, and desktop app? Meet Michael&rsquo;s big sister Jessica&mdash;who shares the November 2006 rescue &amp; studio origin, explains why each project was created, and shows how Rachel (&ldquo;Bug&rdquo;) tests every page beside him.
+                <?php echo htmlspecialchars(rsHubT('spokes.jesDesc')); ?>
               </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
               <a href="https://jessica.raggiesoft.com/directory" class="btn btn-primary fw-bold">
-                <i class="ph-duotone ph-chats-circle me-1" aria-hidden="true"></i> Read Stories Behind the Projects
+                <i class="ph-duotone ph-chats-circle me-1" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.jesBtn1')); ?>
               </a>
               <a href="https://jessica.raggiesoft.com/seed-story" class="btn btn-neutral btn-outline">
-                <i class="ph-duotone ph-plant me-1" aria-hidden="true"></i> Nov 2006 Seed Story
+                <i class="ph-duotone ph-plant me-1" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.jesBtn2')); ?>
               </a>
             </div>
           </div>
@@ -682,32 +858,30 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
 
     <?php /* Open-Culture CC BY-SA 4.0 & MIT Callout Card at the bottom of the Constellation directory */ ?>
     <div class="mt-5">
-      <div class="card bg-base-200 border border-base-300 shadow-sm shadow-sm">
-<div class="card-body">
-
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-2">
-          <div>
-            <span class="constellation-stack-badge mb-2">Open Culture &bull; CC BY-SA 4.0 &amp; MIT Licensed</span>
-            <h3 class="h5 fw-bold mb-1 text-body">Free to Read, Stream, and Share</h3>
-            <p class="mb-0 small text-body-secondary">
-              Every novel, song, and open-source project across the RaggieSoft network is published freely for readers, listeners, and fellow creators to enjoy.
-            </p>
-          </div>
-          <div class="flex-shrink-0 d-flex flex-wrap gap-2">
-            <a href="https://books.raggiesoft.com/" class="btn btn-primary">
-              <i  class="ph-duotone ph-book-open"></i> Read Novels
-            </a>
-            <a href="https://music.raggiesoft.com/" class="btn btn-neutral btn-outline">
-              <i  class="ph-duotone ph-headphones"></i> Listen to Music
-            </a>
-            <a href="/in-memoriam" class="btn btn-neutral btn-outline">
-              <i class="ph-duotone ph-shooting-star" aria-hidden="true"></i> Cosmic Dedication (Ad Astra)
-            </a>
+      <div class="card bg-base-200 border border-base-300 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-2">
+            <div>
+              <span class="constellation-stack-badge mb-2"><?php echo htmlspecialchars(rsHubT('spokes.openBadge')); ?></span>
+              <h3 class="h5 fw-bold mb-1 text-body"><?php echo htmlspecialchars(rsHubT('spokes.openTitle')); ?></h3>
+              <p class="mb-0 small text-body-secondary">
+                <?php echo htmlspecialchars(rsHubT('spokes.openDesc')); ?>
+              </p>
+            </div>
+            <div class="flex-shrink-0 d-flex flex-wrap gap-2">
+              <a href="https://books.raggiesoft.com/" class="btn btn-primary">
+                <i class="ph-duotone ph-book-open" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.openBtn1')); ?>
+              </a>
+              <a href="https://music.raggiesoft.com/" class="btn btn-neutral btn-outline">
+                <i class="ph-duotone ph-headphones" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.openBtn2')); ?>
+              </a>
+              <a href="<?php echo htmlspecialchars(rsHubHref('/in-memoriam')); ?>" class="btn btn-neutral btn-outline">
+                <i class="ph-duotone ph-shooting-star" aria-hidden="true"></i> <?php echo htmlspecialchars(rsHubT('spokes.openBtn3')); ?>
+              </a>
+            </div>
           </div>
         </div>
-      
-</div>
-</div>
+      </div>
     </div>
 
   </div>

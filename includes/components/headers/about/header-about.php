@@ -34,8 +34,10 @@
  * ============================================================================
  */
 
-// Extract clean request path without query parameters:
-$uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+// Extract clean request path without query parameters or leading `/<locale>` prefix:
+$uri = function_exists('rsHubBaseUri')
+    ? rsHubBaseUri()
+    : (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 
 // Determine active section for dropdown highlighting using PHP 8 `str_contains()`
 $isMemoriam   = ($uri === '/in-memoriam' || $uri === '/about/in-memoriam');
@@ -45,12 +47,12 @@ $isProfiles   = (!$isGovernance && !$isMemoriam && $uri !== '/about');
 
 <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 ms-auto py-3 py-md-0 w-100 mobile-nav-menu">
 
-  <a href="/" class="btn btn-ghost text-body-secondary">
-    <i class="ph-duotone ph-house me-1" aria-hidden="true"></i>Home
+  <a href="<?php echo htmlspecialchars(rsHubHref('/')); ?>" class="btn btn-ghost text-body-secondary">
+    <i class="ph-duotone ph-house me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.home')); ?>
   </a>
 
-  <a href="/about" class="btn btn-ghost <?php echo ($uri === '/about') ? 'text-primary fw-bold' : 'text-body-secondary'; ?>">
-    <i class="ph-duotone ph-info me-1" aria-hidden="true"></i>Mission Profile
+  <a href="<?php echo htmlspecialchars(rsHubHref('/about')); ?>" class="btn btn-ghost <?php echo ($uri === '/about') ? 'text-primary fw-bold' : 'text-body-secondary'; ?>">
+    <i class="ph-duotone ph-info me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.mission')); ?>
   </a>
 
   <?php /* Governance Dropdown: Licensing, Privacy Policy, Terms of Service, and AI Disclaimer */ ?>
@@ -142,30 +144,30 @@ $isProfiles   = (!$isGovernance && !$isMemoriam && $uri !== '/about');
     </ul>
   </details>
 
-  <a href="/in-memoriam" class="btn btn-ghost <?php echo $isMemoriam ? 'text-warning fw-bold' : 'text-body-secondary'; ?>">
-    <i class="ph-duotone ph-shooting-star text-warning me-1" aria-hidden="true"></i>In Memoriam
+  <a href="<?php echo htmlspecialchars(rsHubHref('/in-memoriam')); ?>" class="btn btn-ghost <?php echo $isMemoriam ? 'text-warning fw-bold' : 'text-body-secondary'; ?>">
+    <i class="ph-duotone ph-shooting-star text-warning me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.memoriam')); ?>
   </a>
 
   <?php /* Contact Dropdown: Consistent quick access to Contact Channels, FAQ, and No-Solicitation Policy */ ?>
   <details class="dropdown dropdown-end">
     <summary class="btn btn-ghost text-body-secondary">
-      <i class="ph-duotone ph-envelope me-1" aria-hidden="true"></i>Contact
+      <i class="ph-duotone ph-envelope me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.contact')); ?>
       <i class="ph-bold ph-caret-down small opacity-75" aria-hidden="true"></i>
     </summary>
     <ul class="dropdown-content menu bg-base-200 rounded-box z-50 w-64 p-2 shadow-lg border border-base-300 mt-1">
       <li>
-        <a href="/contact">
-          <i class="ph-duotone ph-envelope-open text-info" aria-hidden="true"></i>Contact Channels
+        <a href="<?php echo htmlspecialchars(rsHubHref('/contact')); ?>">
+          <i class="ph-duotone ph-envelope-open text-info" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.contactChannels')); ?>
         </a>
       </li>
       <li>
-        <a href="/contact/faq">
-          <i class="ph-duotone ph-chats-circle text-primary" aria-hidden="true"></i>Contact FAQ
+        <a href="<?php echo htmlspecialchars(rsHubHref('/contact/faq')); ?>">
+          <i class="ph-duotone ph-chats-circle text-primary" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.contactFaq')); ?>
         </a>
       </li>
       <li>
-        <a href="/contact/no-solicitation">
-          <i class="ph-duotone ph-megaphone-simple text-warning" aria-hidden="true"></i>No-Solicitation Policy
+        <a href="<?php echo htmlspecialchars(rsHubHref('/contact/no-solicitation')); ?>">
+          <i class="ph-duotone ph-megaphone-simple text-warning" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.noSolicitation')); ?>
         </a>
       </li>
     </ul>

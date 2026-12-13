@@ -49,23 +49,25 @@
             
             <?php /* Column 1: Brand mark and consumer-friendly studio summary */ ?>
             <div class="col-lg-4 col-md-6">
-                <a href="/" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none">
+                <a href="<?php echo htmlspecialchars(rsHubHref('/')); ?>" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none">
                     <img src="<?php echo $cdnBaseUrl; ?>/raggiesoft-corporate/images/logo/raggiesoft-logo.png" 
                          alt="RaggieSoft Logo" width="40" height="40" class="me-2 navbar-brand-raggiesoft">
                     <span class="fs-5 fw-bold text-uppercase brand-font">RaggieSoft<sup>&trade;</sup></span>
                 </a>
                 <p class="text-body-secondary small">
-                    Original stories, interactive worlds, and music since 1997.<br> Home of Ocean View Archives, RaggieSoft Story Crossroads, and Engine Room Records.
+                    <?php echo htmlspecialchars(rsHubT('footer.tagline')); ?>
                 </p>
-                <div class="small  mt-3">
+                <div class="small mt-3">
                     <i class="ph-duotone ph-map-pin me-1"></i> Norfolk, VA &bull; Est. 2008
                 </div>
             </div>
 
-            <?php /* Column 2: Ecosystem Constellations (Subdomains, Studio Family & Permanent Memorial) */ ?>
+            <?php /* Column 2: Ecosystem Constellations (Subdomains, Valdaura/Pieralta, Studio Family & Permanent Memorial) */ ?>
             <div class="col-lg-2 col-md-6">
-                <h6 class="fw-bold mb-3">Constellations</h6>
+                <h6 class="fw-bold mb-3"><?php echo htmlspecialchars(rsHubT('footer.constellations')); ?></h6>
                 <ul class="nav flex-column small">
+                    <li class="nav-item mb-2"><a href="<?php echo htmlspecialchars(rsHubSisterPortalHref('https://valdaura.raggiesoft.com')); ?>" class="nav-link p-0 text-body-secondary">Republica de Valdaura</a></li>
+                    <li class="nav-item mb-2"><a href="<?php echo htmlspecialchars(rsHubSisterPortalHref('https://pieralta.raggiesoft.com')); ?>" class="nav-link p-0 text-body-secondary">Cast&egrave;ld de Pieralta</a></li>
                     <li class="nav-item mb-2"><a href="https://stardust.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Stardust Engine</a></li>
                     <li class="nav-item mb-2"><a href="https://engineroom.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Engine Room Records</a></li>
                     <li class="nav-item mb-2"><a href="https://raggiesoftstudio.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Studio</a></li>
@@ -75,29 +77,31 @@
                     <li class="nav-item mb-2"><a href="https://waystation.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Uncharted Waystation</a></li>
                     <li class="nav-item mb-2"><a href="https://jessica.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Jessica (Keeper of the House)</a></li>
                     <li class="nav-item mb-2"><a href="https://updates.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Studio Updates (Hallie &amp; Jonah)</a></li>
-                    <li class="nav-item mb-2"><a href="/about/family" class="nav-link p-0 text-body-secondary">The Studio Family</a></li>
-                    <li class="nav-item mb-2"><a href="/in-memoriam" class="nav-link p-0 text-body-secondary"><i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i>In Memoriam (Ad Astra)</a></li>
+                    <li class="nav-item mb-2"><a href="<?php echo htmlspecialchars(rsHubHref('/about/family')); ?>" class="nav-link p-0 text-body-secondary"><?php echo htmlspecialchars(rsHubT('nav.studioFamily')); ?></a></li>
+                    <li class="nav-item mb-2"><a href="<?php echo htmlspecialchars(rsHubHref('/in-memoriam')); ?>" class="nav-link p-0 text-body-secondary"><i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.memoriam')); ?> (Ad Astra)</a></li>
                 </ul>
             </div>
 
-            <!-- [UI COMPONENT] Explore: Direct consumer links to reading, interactive novels, music, lore, and accessibility -->
+            <!-- [UI COMPONENT] Explore: Direct consumer links to reading, Pieralta, Lexicòn Valdauràn, music, lore, and accessibility -->
             <div class="col-lg-2 col-md-6">
-                <h6 class="fw-bold mb-3">Explore</h6>
+                <h6 class="fw-bold mb-3"><?php echo htmlspecialchars(rsHubT('footer.explore')); ?></h6>
                 <ul class="nav flex-column small">
                     <li class="nav-item mb-2"><a href="https://books.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Ocean View Archives</a></li>
+                    <li class="nav-item mb-2"><a href="https://books.raggiesoft.com/pieralta" class="nav-link p-0 text-body-secondary">The Keys to Pieralta</a></li>
+                    <li class="nav-item mb-2"><a href="<?php echo htmlspecialchars(rsHubSisterPortalHref('https://valdaura.raggiesoft.com', '/learn/lexicon')); ?>" class="nav-link p-0 text-body-secondary">Lexic&ograve;n Valdaur&agrave;n</a></li>
                     <li class="nav-item mb-2"><a href="https://greatbeyond.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Great Beyond</a></li>
                     <li class="nav-item mb-2"><a href="https://crossroads.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Story Crossroads</a></li>
                     <li class="nav-item mb-2"><a href="https://cedarrun.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Cedar Run</a></li>
                     <li class="nav-item mb-2"><a href="https://backstage.raggiesoft.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Backstage</a></li>
                     <li class="nav-item mb-2"><a href="https://music.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Listening Room</a></li>
                     <li class="nav-item mb-2"><a href="https://lore.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Lore Encyclopedia</a></li>
-                    <li class="nav-item mt-3"><a href="https://engineroom.raggiesoft.com/jessica-miller-center" class="nav-link p-0 text-primary fw-bold"><i class="ph-duotone ph-person-arms-spread me-1"></i> Accessibility</a></li>
+                    <li class="nav-item mt-3"><a href="https://engineroom.raggiesoft.com/jessica-miller-center" class="nav-link p-0 text-primary fw-bold"><i class="ph-duotone ph-person-arms-spread me-1"></i> <?php echo htmlspecialchars(rsHubT('footer.accessibility')); ?></a></li>
                 </ul>
             </div>
 
             <?php /* Column 4: Social/Contact icon links — WCAG 2.1 AA requires `aria-label` whenever an `<a>` contains only an icon without visible text */ ?>
             <div class="col-lg-4 col-md-6 text-md-end">
-                <h6 class="fw-bold mb-3">Connect</h6>
+                <h6 class="fw-bold mb-3"><?php echo htmlspecialchars(rsHubT('footer.connect')); ?></h6>
                 <div class="d-flex justify-content-md-end gap-3">
                     <a href="https://github.com/raggiesoft" class="link-secondary fs-5" aria-label="GitHub"><i class="ph-duotone ph-github-logo"></i></a>
                     <a href="https://linkedin.com/in/michael-ragsdale-raggiesoft" class="link-secondary fs-5" aria-label="LinkedIn"><i class="ph-duotone ph-linkedin-logo"></i></a>

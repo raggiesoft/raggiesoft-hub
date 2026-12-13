@@ -93,6 +93,22 @@ if (strlen($request_uri) > 1) {
     $request_uri = rtrim($request_uri, '/');
 }
 
+// --- 0A. MULTILINGUAL 9-LOCALE RESOLUTION & `.raggiesoft.com` COOKIE SYNC ---
+// Load the 9-language registry (`en-us`, `x-valdauran`, `fr-ca`, `en-gb`, `en-ca`,
+// `de`, `fr`, `cs`, `la`). `rsHubResolveRequestLocale()` inspects any leading
+// `/<locale>` prefix (e.g., `/fr-ca`, `/x-valdauran/about`), `?lang=`, or the
+// shared `rs_valdaura_locale` cookie set on `Domain=.raggiesoft.com` by
+// `raggiesoft.com`, `valdaura.raggiesoft.com`, or `pieralta.raggiesoft.com`.
+// We keep `$raw_request_uri` for exact route metadata lookups in `locales.json`,
+// while `$request_uri` becomes the clean base route (`/` or `/about`) so all
+// existing spin-off redirects, headers, sidebars, and views resolve identically!
+require_once ROOT_PATH . '/includes/i18n/hub-locales.php';
+$raw_request_uri = $request_uri;
+$request_uri = rsHubResolveRequestLocale($raw_request_uri);
+if (!headers_sent()) {
+    header('Vary: Cookie');
+}
+
 // --- 0. SUBDOMAIN SPIN-OFF 301 REDIRECTS (StoreTrainer, Corporate, Books, Lore, Engine Room & Stardust Engine) ---
 // As RaggieSoft grew from one monolithic PHP site into specialized subdomains
 // (`books.raggiesoft.com`, `engineroom.raggiesoft.com`, `stardust.raggiesoft.com`,
@@ -331,9 +347,10 @@ function slugify($string) {
 // --- 3. SMART ROUTER LOGIC ---
 
 // A. Check for Explicit Configuration
-// Look up the normalized `$request_uri` inside `$masterRoutes`. If found, `$pageConfig`
-// receives that route's `view`, `title`, `ogDescription`, `headerMenu`, `sidebar`, etc.
-$pageConfig = $masterRoutes[$request_uri] ?? [];
+// First check `$raw_request_uri` (so `/x-valdauran`, `/fr-ca`, etc. pick up their
+// localized title/OG metadata from `data/routes/locales.json`), then fall back to
+// the stripped base `$request_uri` (so `/fr-ca/about` resolves `/about`).
+$pageConfig = $masterRoutes[$raw_request_uri] ?? $masterRoutes[$request_uri] ?? [];
 
 // B. Auto-Discovery Logic (Zero-Config Filesystem Fallback)
 // If no JSON route explicitly set `"view"`, Elara checks whether a matching `.php`
@@ -386,6 +403,16 @@ if (isset($pageConfig['view'])) {
 // route or auto-discovery). Any key in `$pageConfig` overrides `$defaults`.
 // If no route matched AND no file was auto-discovered, `$defaults['view']` is `'errors/404'`.
 $config = array_merge($defaults, $pageConfig);
+
+// When rendering the root homepage (`/`) under a non-default saved language
+// (for example, arriving at `https://raggiesoft.com/` after choosing `fr-ca` or
+// `x-valdauran` on `valdaura.raggiesoft.com` or `pieralta.raggiesoft.com`),
+// localize the `<title>` and OpenGraph social description automatically:
+if ($request_uri === '/' && rsHubActiveLocale() !== 'en-us') {
+    $config['title'] = rsHubT('meta.pageTitle');
+    $config['ogTitle'] = rsHubT('meta.ogTitle');
+    $config['ogDescription'] = rsHubT('meta.ogDesc');
+}
 
 // Intercept routes configured with a canonical external/cross-subdomain 301 redirect
 // (e.g., streamable discography routes consolidated into https://music.raggiesoft.com)
@@ -480,6 +507,36 @@ if ($hasActiveSidebar) {
 }
 
 // Render Layer 3: Inject the resolved page view (`pages/.../*.php` or `errors/404.php`).
+// On archival English subpages (`/about/*`, `/contact/*`, `/case-studies/*`, `/in-memoriam`),
+// when the visitor's active Hub language is not `en-us`, display a polite localized
+// notice explaining that navigation, the Hub homepage, Valdaura, and Pieralta are in
+// their chosen language while this archival dossier appears in its original English text.
+if (
+    $request_uri !== '/'
+    && rsHubActiveLocale() !== 'en-us'
+    && !str_starts_with((string) ($config['view'] ?? ''), 'errors/')
+) {
+    $rsSubNoteHomeHref = htmlspecialchars(rsHubHref('/'));
+    $rsSubNoteValdauraHref = htmlspecialchars(rsHubSisterPortalHref('https://valdaura.raggiesoft.com'));
+    $rsSubNotePieraltaHref = htmlspecialchars(rsHubSisterPortalHref('https://pieralta.raggiesoft.com'));
+    echo '      <div class="container pt-3">';
+    echo '        <div class="alert alert-info border shadow-sm rounded-3 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-2" role="status">';
+    echo '          <div class="d-flex align-items-start gap-2">';
+    echo '            <span class="mt-1 flex-shrink-0">' . rsHubFlagSvg(rsHubActiveLocale()) . '</span>';
+    echo '            <div>';
+    echo '              <strong class="d-block small text-uppercase fw-bold text-body">' . htmlspecialchars(rsHubT('meta.subpageNoteTitle')) . '</strong>';
+    echo '              <span class="small text-body">' . htmlspecialchars(rsHubT('meta.subpageNoteBody')) . '</span>';
+    echo '            </div>';
+    echo '          </div>';
+    echo '          <div class="d-flex flex-wrap gap-2 flex-shrink-0">';
+    echo '            <a href="' . $rsSubNoteHomeHref . '" class="btn btn-primary btn-sm fw-bold"><i class="ph-duotone ph-house me-1" aria-hidden="true"></i>' . htmlspecialchars(rsHubT('meta.subpageBackHub')) . '</a>';
+    echo '            <a href="' . $rsSubNoteValdauraHref . '" class="btn btn-neutral btn-outline btn-sm fw-bold">Republica de Valdaura</a>';
+    echo '            <a href="' . $rsSubNotePieraltaHref . '" class="btn btn-neutral btn-outline btn-sm fw-bold">Cast&egrave;ld de Pieralta</a>';
+    echo '          </div>';
+    echo '        </div>';
+    echo '      </div>';
+}
+
 // If the configured view file is missing on disk, send HTTP 404 and fall back cleanly.
 if (file_exists(ROOT_PATH . '/' . $config['view'] . '.php')) {
     require_once ROOT_PATH . '/' . $config['view'] . '.php';

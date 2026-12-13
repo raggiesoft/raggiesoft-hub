@@ -108,34 +108,34 @@ $isDarkTheme = (isset($currentPageTheme) && in_array($currentPageTheme, ['dark',
                         <span class="fw-bold">&copy; 2008 &ndash; <?php echo date("Y"); ?> Michael Ragsdale.</span>
                         <span class="mx-2 opacity-50 d-none d-lg-inline">|</span>
                         <span class="opacity-75 d-block d-lg-inline mt-1 mt-lg-0" style="font-size: 0.9em;">
-                            Content: <a href="https://corporate.raggiesoft.com/licensing" class="text-decoration-none link-body-emphasis border-bottom">CC BY-SA 4.0</a> &bull; 
-                            Code: <a href="https://corporate.raggiesoft.com/licensing" class="text-decoration-none link-body-emphasis border-bottom">MIT</a>
+                            <?php echo htmlspecialchars(rsHubT('footer.contentLabel')); ?>: <a href="https://corporate.raggiesoft.com/licensing" class="text-decoration-none link-body-emphasis border-bottom">CC BY-SA 4.0</a> &bull; 
+                            <?php echo htmlspecialchars(rsHubT('footer.codeLabel')); ?>: <a href="https://corporate.raggiesoft.com/licensing" class="text-decoration-none link-body-emphasis border-bottom">MIT</a>
                         </span>
                     </div>
                     <div class="mt-2 text-body-secondary" style="font-size: 0.85em;">
                         RaggieSoft&trade;, RaggieSoft Story Crossroads&trade;, The Stardust Engine&trade;, Engine Room Records&trade;, and The Cosmic Tidal Lock Sound&trade; are trademarks of Michael P. Ragsdale.
                     </div>
                     <div class="mt-1 text-body-secondary" style="font-size: 0.8em;">
-                        <strong>Fictitious Disclaimer:</strong> Unless explicitly marked as real-world portfolio credentials, all bands, characters, universities (including Commonwealth Polytechnic Institute / CPI, The Forgers, The Ironheads, The Crucible, Virginia Dominion University / VDU, Piedmont Virginia University / PVU, and Monongahela State University / MSU), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Blue Ridge Transit), legal filings, and events depicted on this network are works of fiction. Any resemblance to actual persons, living or dead, institutions, or events is purely coincidental.
+                        <?php echo htmlspecialchars(rsHubT('footer.fictitiousDisclaimer')); ?>
                     </div>
                 </div>
                 <div class="col-lg-6 text-center text-lg-end small mt-2 mt-lg-0">
                     <?php /* `rel="noopener"` prevents newly opened external tabs (`target="_blank"`) from accessing `window.opener` */ ?>
                     <a href="https://store.raggiesoft.com/" target="_blank" rel="noopener" class="text-decoration-none link-body-emphasis fw-bold me-3 hover-opacity">
-                        <i class="ph-duotone ph-shopping-bag me-1" aria-hidden="true"></i>Official Store
+                        <i class="ph-duotone ph-shopping-bag me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('footer.officialStore')); ?>
                     </a>
                     
                     <a href="https://raggiesoftstudio.com/" class="text-decoration-none link-body-emphasis me-3 hover-opacity fw-bold">RaggieSoft Studio</a>
                     <a href="https://corporate.raggiesoft.com/" class="text-decoration-none link-body-emphasis me-3 hover-opacity fw-bold">RaggieSoft Media</a>
                     <a href="https://corporate.raggiesoft.com/careers" class="text-decoration-none text-danger fw-bold me-3 hover-opacity">
-                        <i class="ph-duotone ph-shield-warning me-1" aria-hidden="true"></i>Careers (Fraud Alert)
+                        <i class="ph-duotone ph-shield-warning me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('footer.careersAlert')); ?>
                     </a>
-                    <a href="/about/privacy" class="text-decoration-none link-body-emphasis me-3 hover-opacity">Privacy</a>
-                    <a href="/about/terms" class="text-decoration-none link-body-emphasis me-3 hover-opacity">Terms</a>
-                    <a href="https://corporate.raggiesoft.com/licensing" class="text-decoration-none link-body-emphasis me-3 hover-opacity">Licenses</a>
-                    <a href="/contact" class="text-decoration-none link-body-emphasis me-3 hover-opacity">Contact</a>
-                    <a href="/about/ai-disclaimer" class="text-decoration-none text-primary fw-bold text-uppercase letter-spacing-1 d-inline-block mt-2 mt-md-0" style="font-size: 0.9em;">
-                        <i class="ph-duotone ph-robot me-1"></i>AI Disclaimer
+                    <a href="<?php echo htmlspecialchars(rsHubHref('/about/privacy')); ?>" class="text-decoration-none link-body-emphasis me-3 hover-opacity"><?php echo htmlspecialchars(rsHubT('footer.privacy')); ?></a>
+                    <a href="<?php echo htmlspecialchars(rsHubHref('/about/terms')); ?>" class="text-decoration-none link-body-emphasis me-3 hover-opacity"><?php echo htmlspecialchars(rsHubT('footer.terms')); ?></a>
+                    <a href="https://corporate.raggiesoft.com/licensing" class="text-decoration-none link-body-emphasis me-3 hover-opacity"><?php echo htmlspecialchars(rsHubT('footer.licenses')); ?></a>
+                    <a href="<?php echo htmlspecialchars(rsHubHref('/contact')); ?>" class="text-decoration-none link-body-emphasis me-3 hover-opacity"><?php echo htmlspecialchars(rsHubT('nav.contact')); ?></a>
+                    <a href="<?php echo htmlspecialchars(rsHubHref('/about/ai-disclaimer')); ?>" class="text-decoration-none text-primary fw-bold text-uppercase letter-spacing-1 d-inline-block mt-2 mt-md-0" style="font-size: 0.9em;">
+                        <i class="ph-duotone ph-robot me-1"></i><?php echo htmlspecialchars(rsHubT('footer.aiDisclaimer')); ?>
                     </a>
                 </div>
             </div>

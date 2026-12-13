@@ -27,15 +27,17 @@
  * ============================================================================
  */
 
-// Read current request path to highlight the active Case Studies dropdown:
-$request_uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+// Read current base request path to highlight the active Case Studies dropdown:
+$request_uri = function_exists('rsHubBaseUri')
+    ? rsHubBaseUri()
+    : (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 $isOverview  = str_starts_with($request_uri, '/case-studies');
 ?>
 
 <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 ms-auto py-3 py-md-0 w-100 mobile-nav-menu">
 
-  <a href="/" class="btn btn-ghost text-body-secondary">
-    <i class="ph-duotone ph-house me-1" aria-hidden="true"></i>Home
+  <a href="<?php echo htmlspecialchars(rsHubHref('/')); ?>" class="btn btn-ghost text-body-secondary">
+    <i class="ph-duotone ph-house me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.home')); ?>
   </a>
 
   <?php /* Case Studies Dropdown listing the index plus CS-001, CS-002, and CS-003 */ ?>
@@ -88,15 +90,15 @@ $isOverview  = str_starts_with($request_uri, '/case-studies');
       </li>
       <li><hr class="my-1 border-base-300"></li>
       <li>
-        <a href="/contact">
-          <i class="ph-duotone ph-envelope-open" aria-hidden="true"></i>Contact
+        <a href="<?php echo htmlspecialchars(rsHubHref('/contact')); ?>">
+          <i class="ph-duotone ph-envelope-open" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.contact')); ?>
         </a>
       </li>
     </ul>
   </details>
 
-  <a href="/about" class="btn btn-ghost text-body-secondary">
-    <i class="ph-duotone ph-info me-1" aria-hidden="true"></i>Mission
+  <a href="<?php echo htmlspecialchars(rsHubHref('/about')); ?>" class="btn btn-ghost text-body-secondary">
+    <i class="ph-duotone ph-info me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.mission')); ?>
   </a>
 
 </div>

@@ -68,7 +68,19 @@
  * - Be extremely cautious when modifying the JSON-LD schema blocks, as Google Search Console will reject malformed outputs.
  */
 
-// 1. Resolve Context
+// 1. Resolve Context & Multilingual Locale State
+// Ensure the 9-locale dictionary is loaded even if a standalone error script includes `header.php` directly:
+if (defined('ROOT_PATH') && file_exists(ROOT_PATH . '/includes/i18n/hub-locales.php')) {
+    require_once ROOT_PATH . '/includes/i18n/hub-locales.php';
+} else {
+    require_once __DIR__ . '/i18n/hub-locales.php';
+}
+$rsActiveLocale = rsHubActiveLocale();
+$rsLocaleDef = rsHubActiveLocaleDef();
+$rsBaseUri = rsHubBaseUri();
+$rsAllLocales = rsHubLocaleDefinitions();
+$rsExplicitLocale = $GLOBALS['RS_HUB_I18N']['explicitCode'] ?? null;
+
 // Determine the current site identity and theme, falling back to 'raggiesoft' core defaults
 $site  = $currentSite ?? 'raggiesoft';
 $theme = $currentPageTheme ?? $site;
@@ -130,7 +142,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
 }
 ?>
 <!doctype html>
-<html lang="en" class="h-100" <?php echo $force_dark_mode ? 'data-theme="dark" data-bs-theme="dark"' : ''; ?>>
+<html lang="<?php echo htmlspecialchars($rsLocaleDef['htmlLang']); ?>"<?php echo !empty($rsLocaleDef['suppressTranslate']) ? ' translate="no"' : ''; ?> data-site-locale="<?php echo htmlspecialchars($rsActiveLocale); ?>" class="h-100<?php echo !empty($rsLocaleDef['suppressTranslate']) ? ' notranslate' : ''; ?>" <?php echo $force_dark_mode ? 'data-theme="dark" data-bs-theme="dark"' : ''; ?>>
   <head>
     
     <?php 
@@ -153,6 +165,10 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php if (!empty($rsLocaleDef['suppressTranslate'])): ?>
+    <?php /* Prevent Chrome/Edge/Google Translate from misidentifying Valdauràn as Catalan or Occitan and mangling 6-rule orthography */ ?>
+    <meta name="google" content="notranslate">
+    <?php endif; ?>
     <!-- Modern Web Guidance (dark-mode): Declare support for both light and dark themes -->
     <meta name="color-scheme" content="light dark">
     
@@ -165,10 +181,18 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     // `<meta name="twitter:*">` tags from `<head>`.
     // Below, we inspect `$_SERVER['REQUEST_URI']` and `$pageConfig` to resolve
     // clean fallbacks—including dedicated `article` metadata and custom 1200x630
-    // social artwork when viewing `/in-memoriam` (Sir Patrick Stewart tribute).
+    // social artwork when viewing `/in-memoriam` (Sir Patrick Stewart tribute),
+    // and localized canonical + `hreflang` URLs across all 9 Hub languages!
     $resolvedPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-    $isMemoriamRoute = ($resolvedPath === '/in-memoriam' || $resolvedPath === '/about/in-memoriam' || (($pageConfig['schemaType'] ?? '') === 'MemorialTribute'));
-    $resolvedCanonical = $ogUrl ?? ('https://' . ($_SERVER['HTTP_HOST'] ?? 'raggiesoft.com') . ($isMemoriamRoute ? '/in-memoriam' : $resolvedPath));
+    $isMemoriamRoute = ($rsBaseUri === '/in-memoriam' || $rsBaseUri === '/about/in-memoriam' || (($pageConfig['schemaType'] ?? '') === 'MemorialTribute'));
+    $canonicalHost = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'raggiesoft.com');
+    if ($isMemoriamRoute) {
+        $resolvedCanonical = $canonicalHost . '/in-memoriam';
+    } elseif ($rsBaseUri === '/' && $rsExplicitLocale !== null && $rsExplicitLocale !== 'en-us') {
+        $resolvedCanonical = $canonicalHost . $rsLocaleDef['urlPrefix'];
+    } else {
+        $resolvedCanonical = $canonicalHost . $rsBaseUri;
+    }
     $resolvedOgTitle = $ogTitle ?? $pageTitle ?? 'RaggieSoft';
     $resolvedOgDesc = !empty($ogDescription) ? $ogDescription : 'RaggieSoft is the independent creative storytelling, original music (Engine Room Records), and literary publishing (Ocean View Archives) network of Michael P. Ragsdale.';
     $resolvedOgImage = !empty($ogImage)
@@ -193,7 +217,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <!-- OpenGraph Protocol Metadata -->
     <meta property="og:type" content="<?php echo htmlspecialchars($resolvedOgType); ?>">
     <meta property="og:site_name" content="RaggieSoft">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:locale" content="<?php echo htmlspecialchars($rsLocaleDef['ogLocale']); ?>">
     <meta property="og:logo" content="<?php echo htmlspecialchars($cdn_root . '/common/images/favicons/web-app-manifest-512x512.png'); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($resolvedOgTitle); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($resolvedOgDesc); ?>">
@@ -229,8 +253,14 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <meta name="twitter:image" content="<?php echo htmlspecialchars($resolvedOgImage); ?>">
     <meta name="twitter:image:alt" content="<?php echo htmlspecialchars($resolvedOgImageAlt); ?>">
 
-    <?php /* `<link rel="canonical">` prevents duplicate-content SEO penalties (e.g., `/about/in-memoriam` vs `/in-memoriam`) */ ?>
+    <?php /* `<link rel="canonical">` prevents duplicate-content SEO penalties, while `hreflang` connects all 9 localized Hub front-door editions */ ?>
     <link rel="canonical" href="<?php echo htmlspecialchars($resolvedCanonical); ?>">
+    <?php if ($rsBaseUri === '/'): ?>
+    <?php foreach ($rsAllLocales as $altCode => $altDef): ?>
+    <link rel="alternate" hreflang="<?php echo htmlspecialchars($altDef['hreflang']); ?>" href="<?php echo htmlspecialchars($canonicalHost . ($altCode === 'en-us' ? '/' : $altDef['urlPrefix'])); ?>">
+    <?php endforeach; ?>
+    <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($canonicalHost . '/'); ?>">
+    <?php endif; ?>
 
     <?php
     // =========================================================================
@@ -274,6 +304,8 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
             "https://greatbeyond.raggiesoft.com",
             "https://crossroads.raggiesoft.com",
             "https://cedarrun.raggiesoft.com",
+            "https://valdaura.raggiesoft.com",
+            "https://pieralta.raggiesoft.com",
             "https://stardust.raggiesoft.com",
             "https://engineroom.raggiesoft.com",
             "https://lore.raggiesoft.com",
@@ -307,8 +339,8 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
         "@id" => "https://raggiesoft.com/#website",
         "url" => "https://raggiesoft.com",
         "name" => "RaggieSoft Hub",
-        "description" => "The central portal for RaggieSoft creative storytelling, Engine Room Records, Ocean View Archives, and The Stardust Engine.",
-        "inLanguage" => "en-US",
+        "description" => "The central portal for RaggieSoft creative storytelling, Engine Room Records, Ocean View Archives, Republica de Valdaura, Castèld de Pieralta, and The Stardust Engine.",
+        "inLanguage" => $rsLocaleDef['htmlLang'],
         "publisher" => [
             "@id" => "https://raggiesoft.com/#organization"
         ]
@@ -567,7 +599,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
                     "name" => $pageTitle ?? 'RaggieSoft',
                     "description" => $resolvedOgDesc,
                     "url" => $resolvedCanonical,
-                    "inLanguage" => "en-US",
+                    "inLanguage" => $rsLocaleDef['htmlLang'],
                     "isPartOf" => [
                         "@id" => "https://raggiesoft.com/#website"
                     ],
@@ -635,7 +667,83 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=<?php echo time(); ?>" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213b" defer></script>    
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213c" defer></script>
+    <script>
+    // =========================================================================
+    // CROSS-DOMAIN LANGUAGE PREFERENCE SYNC (`raggiesoft.com` <-> `valdaura.` <-> `pieralta.`)
+    // =========================================================================
+    // Keeps `rs_valdaura_locale` synchronized across both `localStorage` and the
+    // shared `.raggiesoft.com` parent-domain cookie (`Domain=.raggiesoft.com`) so
+    // switching languages on RaggieSoft Hub, Republica de Valdaura, or Castèld de
+    // Pieralta remembers the visitor's preference across all three properties!
+    (function() {
+        var COOKIE_KEY = 'rs_valdaura_locale';
+        var VALID = {
+            'en-us': true, 'x-valdauran': true, 'fr-ca': true,
+            'en-gb': true, 'en-ca': true, 'de': true,
+            'fr': true, 'cs': true, 'la': true
+        };
+        var explicitFromServer = <?php echo json_encode($rsExplicitLocale); ?>;
+        var hasServerPref = <?php echo !empty($GLOBALS['RS_HUB_I18N']['hasPreference']) ? 'true' : 'false'; ?>;
+        var activeFromServer = <?php echo json_encode($rsActiveLocale); ?>;
+
+        function readCookie() {
+            try {
+                var m = document.cookie.match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
+                var val = m ? decodeURIComponent(m[1]).toLowerCase() : '';
+                return VALID[val] ? val : '';
+            } catch (e) { return ''; }
+        }
+
+        function writeSharedLocale(code) {
+            if (!VALID[code]) return;
+            try { localStorage.setItem(COOKIE_KEY, code); } catch (e) {}
+            try {
+                var host = (window.location.hostname || '').toLowerCase();
+                var domainAttr = (host === 'raggiesoft.com' || /\.raggiesoft\.com$/.test(host))
+                    ? '; Domain=.raggiesoft.com'
+                    : '';
+                var secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
+                document.cookie = COOKIE_KEY + '=' + encodeURIComponent(code) +
+                    domainAttr + '; Path=/; Max-Age=31536000; SameSite=Lax' + secureAttr;
+            } catch (e2) {}
+        }
+
+        // 1. If the server resolved an explicit URL locale or valid cookie, mirror it into `localStorage`:
+        if (explicitFromServer && VALID[explicitFromServer]) {
+            writeSharedLocale(explicitFromServer);
+        } else if (hasServerPref && VALID[activeFromServer]) {
+            try { localStorage.setItem(COOKIE_KEY, activeFromServer); } catch (e3) {}
+        } else {
+            // 2. Fallback recovery: if `.raggiesoft.com` cookie was absent on the first request,
+            //    check whether `localStorage` on `raggiesoft.com` still holds a saved language:
+            try {
+                var stored = (localStorage.getItem(COOKIE_KEY) || '').toLowerCase();
+                if (VALID[stored] && !readCookie()) {
+                    writeSharedLocale(stored);
+                    if (stored !== 'en-us' && window.location.pathname === '/') {
+                        window.location.replace('/' + stored + (window.location.search || '') + (window.location.hash || ''));
+                        return;
+                    }
+                }
+            } catch (e4) {}
+        }
+
+        // 3. Capture-phase click handler on `[data-set-locale]` links:
+        //    Fires BEFORE `elara-spa.js`'s bubble-phase click listener so the shared
+        //    `.raggiesoft.com` cookie and `localStorage` are updated BEFORE `fetch()` runs!
+        document.addEventListener('click', function(ev) {
+            var trigger = ev.target && ev.target.closest ? ev.target.closest('[data-set-locale]') : null;
+            if (!trigger) return;
+            var chosen = (trigger.getAttribute('data-set-locale') || '').toLowerCase();
+            if (VALID[chosen]) {
+                writeSharedLocale(chosen);
+                var openDetails = trigger.closest('details[open]');
+                if (openDetails) openDetails.removeAttribute('open');
+            }
+        }, true);
+    })();
+    </script>    
     <style>
         .brand-font { font-family: <?php echo $brand_font_css; ?> !important; }
         
@@ -839,6 +947,8 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
         @media (min-width: 768px) {
             #navbarCollapse {
                 display: flex !important;
+                align-items: center !important;
+                gap: 0.25rem;
                 width: auto !important;
                 flex-basis: auto !important;
                 flex-grow: 0 !important;
@@ -857,7 +967,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <?php endif; ?>
     <?php /* WCAG 2.1 AA Bypass Block (Criterion 2.4.1): Invisible until focused with the `Tab` key, letting keyboard & screen-reader users jump straight past the global navbars to `<main id="main-content">` */ ?>
     <a href="#main-content" class="visually-hidden-focusable p-3 m-2 bg-primary text-white rounded position-absolute start-0 top-0 z-3 text-decoration-none fw-bold">
-        Skip to Main Content
+        <?php echo htmlspecialchars(rsHubT('meta.skipToMain')); ?>
     </a>
     
     <?php /* Full-viewport loading screen (`#page-loader`) that masks initial asset hydration and soft SPA route transitions */ ?>
@@ -1038,7 +1148,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
             <!-- Hamburger menu temporarily removed pending Stardust Engine migration -->
             
             <?php /* Brand link & dual light/dark logo switcher (`.theme-img-light` vs `.theme-img-dark`) */ ?>
-            <a class="navbar-brand d-flex align-items-center" href="<?php echo htmlspecialchars($pageConfig['navbarBrandLink'] ?? $navbarBrandLink ?? '/'); ?>">
+            <a class="navbar-brand d-flex align-items-center" href="<?php echo htmlspecialchars(rsHubHref($pageConfig['navbarBrandLink'] ?? $navbarBrandLink ?? '/')); ?>">
                 
                 <?php 
                 // Directly query the array where we know the data lives
@@ -1115,6 +1225,11 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
                     include $currentHeaderMenu;
                 } else {
                     include ROOT_PATH . '/includes/components/headers/header-default.php';
+                }
+                // Inject the universal 9-flag Hub Language Picker right alongside the active section nav:
+                $rsLocalePickerPartial = ROOT_PATH . '/includes/components/navigation/hub-locale-picker.php';
+                if (file_exists($rsLocalePickerPartial)) {
+                    include $rsLocalePickerPartial;
                 }
             ?>
           </div>

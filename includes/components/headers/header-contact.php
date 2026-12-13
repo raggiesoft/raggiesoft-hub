@@ -32,9 +32,10 @@
  * ============================================================================
  */
 
-// Normalize the request path (stripping query strings and trailing slashes):
-$raw_uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$request_uri = strlen($raw_uri) > 1 ? rtrim($raw_uri, '/') : $raw_uri;
+// Normalize the base request path (stripping query strings, trailing slashes, and any leading `/<locale>`):
+$request_uri = function_exists('rsHubBaseUri')
+    ? rsHubBaseUri()
+    : (rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/');
 
 $isContactHub     = ($request_uri === '/contact');
 $isContactFaq     = ($request_uri === '/contact/faq');
@@ -44,8 +45,8 @@ $isNoSolicitation = ($request_uri === '/contact/no-solicitation');
 <?php /* Stacks vertically inside the mobile hamburger drawer (`flex-column`) and switches to a horizontal row (`flex-md-row`) at `>= 768px` */ ?>
 <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 ms-auto py-3 py-md-0 w-100 mobile-nav-menu">
 
-  <a href="/" class="btn btn-ghost text-body-secondary">
-    <i class="ph-duotone ph-house me-1" aria-hidden="true"></i>Home
+  <a href="<?php echo htmlspecialchars(rsHubHref('/')); ?>" class="btn btn-ghost text-body-secondary">
+    <i class="ph-duotone ph-house me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.home')); ?>
   </a>
 
   <?php /* Explore Network Dropdown: Unified escape hatches across Books, Music, Software, Portfolio & Governance */ ?>
@@ -97,16 +98,16 @@ $isNoSolicitation = ($request_uri === '/contact/no-solicitation');
   </details>
 
   <?php /* Three Sibling Contact Suite Tabs: Channels (`/contact`), FAQ (`/contact/faq`), and No Solicitation (`/contact/no-solicitation`) */ ?>
-  <a href="/contact" class="btn btn-ghost <?php echo $isContactHub ? 'active text-primary fw-bold' : 'text-body-secondary'; ?>"<?php echo $isContactHub ? ' aria-current="page"' : ''; ?>>
-    <i class="ph-duotone ph-envelope-open me-1" aria-hidden="true"></i>Channels
+  <a href="<?php echo htmlspecialchars(rsHubHref('/contact')); ?>" class="btn btn-ghost <?php echo $isContactHub ? 'active text-primary fw-bold' : 'text-body-secondary'; ?>"<?php echo $isContactHub ? ' aria-current="page"' : ''; ?>>
+    <i class="ph-duotone ph-envelope-open me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.contactChannels')); ?>
   </a>
 
-  <a href="/contact/faq" class="btn btn-ghost <?php echo $isContactFaq ? 'active text-primary fw-bold' : 'text-body-secondary'; ?>"<?php echo $isContactFaq ? ' aria-current="page"' : ''; ?>>
-    <i class="ph-duotone ph-chats-circle me-1" aria-hidden="true"></i>FAQ
+  <a href="<?php echo htmlspecialchars(rsHubHref('/contact/faq')); ?>" class="btn btn-ghost <?php echo $isContactFaq ? 'active text-primary fw-bold' : 'text-body-secondary'; ?>"<?php echo $isContactFaq ? ' aria-current="page"' : ''; ?>>
+    <i class="ph-duotone ph-chats-circle me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.contactFaq')); ?>
   </a>
 
-  <a href="/contact/no-solicitation" class="btn btn-ghost <?php echo $isNoSolicitation ? 'active text-warning fw-bold' : 'text-body-secondary'; ?>"<?php echo $isNoSolicitation ? ' aria-current="page"' : ''; ?>>
-    <i class="ph-duotone ph-megaphone-simple me-1" aria-hidden="true"></i>No Solicitation
+  <a href="<?php echo htmlspecialchars(rsHubHref('/contact/no-solicitation')); ?>" class="btn btn-ghost <?php echo $isNoSolicitation ? 'active text-warning fw-bold' : 'text-body-secondary'; ?>"<?php echo $isNoSolicitation ? ' aria-current="page"' : ''; ?>>
+    <i class="ph-duotone ph-megaphone-simple me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('nav.noSolicitation')); ?>
   </a>
 
 </div>

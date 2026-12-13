@@ -43,6 +43,8 @@ $imgAlt = $props['imgAlt'] ?? 'Card image';
 $fallbackText = $props['fallbackText'] ?? 'Image';
 $badge = $props['badge'] ?? null;
 $title = isset($props['title']) ? htmlspecialchars($props['title']) : 'Card Title';
+$titleLang = $props['titleLang'] ?? '';
+$suppressTitleTranslate = !empty($props['suppressTitleTranslate']);
 $description = $props['description'] ?? 'Card description goes here.';
 $buttonProps = $props['buttonProps'] ?? null;
 $secondaryButtons = $props['secondaryButtons'] ?? [];
@@ -95,7 +97,7 @@ $placeholderUrl = "https://placehold.co/600x400/{$bgColor}/{$textColor}?text=" .
       </div>
     <?php endif; ?>
 
-    <h3 class="card-title h5 mt-0 mb-2 fw-bold text-body">
+    <h3 class="card-title h5 mt-0 mb-2 fw-bold text-body<?php echo $suppressTitleTranslate ? ' notranslate' : ''; ?>"<?php echo $titleLang !== '' ? ' lang="' . htmlspecialchars($titleLang) . '"' : ''; ?><?php echo $suppressTitleTranslate ? ' translate="no"' : ''; ?>>
       <?php echo $title; ?>
     </h3>
     <div class="text-body-secondary small mb-3 flex-grow-1">
