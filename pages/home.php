@@ -15,13 +15,12 @@
  *      engineering portfolio ("The Architect" -> `michaelpragsdale.com`) and
  *      the independent music & book universe ("Creative Works" -> Engine Room
  *      Records & Ocean View Archives).
- *   2. Timezone-Aware Seasonal Callout (`America/New_York` Eastern Time):
- *      - Through `2026-11-28`: Displays the 30-day **Sir Patrick Stewart (1940–2026)
- *        In Memoriam** callout card linking to `/in-memoriam`.
- *      - Starting `2026-11-29` (the day after the memorial sunsets, honoring a
- *        respectful 2026 Black Friday exception) through New Year's Day (`Jan 1`):
- *        Automatically transitions to the **Winter Symphonic Spotlight** for
- *        *The Arctic Symphony Project* (previewable anytime via `?holiday=preview`).
+ *   2. Timezone-Aware "Second Star to the Right" Tribute Spotlight (`America/New_York` Eastern Time):
+ *      - Through `2026-11-28`: Displayed the initial 30-day **Sir Patrick Stewart (1940–2026)**
+ *        callout card linking to `/in-memoriam`.
+ *      - Returns quietly for 24 hours on `2027-10-28` (1st anniversary of his passing)
+ *        and every summer on `July 13` (his birthday, `2027+`) as
+ *        *"Remembering Sir Patrick Stewart (1940–2026)"* (previewable via `?tribute=preview`).
  *   3. AI Transparency Notice (`role="alert"`): Prominent disclosure linking to
  *      `/about/ai-disclaimer`.
  *   4. Global Subdomain Constellations Grid (`<section id="network-spokes">`):
@@ -383,30 +382,53 @@ $pageTitle = "RaggieSoft™ | The Central Hub";
     <?php
     /**
      * EASTERN TIME (`America/New_York`) TRIBUTE SCHEDULE:
-     * Sir Patrick Stewart 30-Day In Memoriam Callout: Active through `2026-11-28`.
+     * 1. Initial 30-Day Tribute Window: Active through `2026-11-28`.
+     * 2. Quiet 24-Hour Annual Return (`'remembrance'`):
+     *    - One-time 1st anniversary of his passing on `2027-10-28`.
+     *    - Every summer on his birthday, `July 13` (`2027+`), celebrating his life
+     *      and the weeknight family television spark behind RaggieSoft's cosmic works.
+     *    - Previewable anytime in a single tab via `?tribute=preview`.
      *
      * TEACHING NOTE ON `DateTimeImmutable` & `DateTimeZone`:
      * Servers in the cloud often run in `UTC` time, which rolls over to "tomorrow"
      * at 7:00 PM EST! Explicitly passing `new DateTimeZone('America/New_York')` to
-     * `DateTimeImmutable` guarantees that the `2026-11-28` midnight sunset happens
-     * at exact Eastern Time regardless of the Linux server's system clock timezone.
+     * `DateTimeImmutable` guarantees that every 24-hour tribute window begins and
+     * ends at exact Eastern Time midnight regardless of the Linux server's clock.
      */
     $rsEasternTz = new DateTimeZone('America/New_York');
     $rsEasternNow = new DateTimeImmutable('now', $rsEasternTz);
     $rsEasternYmd = $rsEasternNow->format('Y-m-d');
-    $rsMemoriamActive = ($rsEasternYmd <= '2026-11-28');
+    $rsEasternYear = (int) $rsEasternNow->format('Y');
+    $rsEasternMd = $rsEasternNow->format('m-d');
+    $rsTributeParam = strtolower((string) ($_GET['tribute'] ?? $_GET['memoriam'] ?? ''));
+    $rsTributePreviewOn = in_array($rsTributeParam, ['1', 'true', 'on', 'preview'], true);
+    $rsTributePreviewOff = in_array($rsTributeParam, ['0', 'false', 'off', 'normal'], true);
 
-    if ($rsMemoriamActive):
+    $rsMemoriamPhase = null;
+    if (!$rsTributePreviewOff) {
+        if ($rsTributePreviewOn) {
+            $rsMemoriamPhase = 'remembrance';
+        } elseif ($rsEasternYmd <= '2026-11-28') {
+            $rsMemoriamPhase = 'initial';
+        } elseif ($rsEasternYmd === '2027-10-28' || ($rsEasternYear >= 2027 && $rsEasternMd === '07-13')) {
+            $rsMemoriamPhase = 'remembrance';
+        }
+    }
+    $rsMemoriamEyebrow = ($rsMemoriamPhase === 'initial')
+        ? 'Second Star to the Right &bull; In Memoriam (1940&ndash;2026)'
+        : 'Second Star to the Right &bull; Remembering Sir Patrick Stewart (1940&ndash;2026)';
+
+    if ($rsMemoriamPhase !== null):
     ?>
-    <?php /* 30-Day Sir Patrick Stewart In Memoriam Spotlight Card (`<= 2026-11-28` EST) */ ?>
+    <?php /* "Second Star to the Right" Sir Patrick Stewart Tribute Spotlight Card */ ?>
     <div class="card mb-3 border shadow-sm" style="background: linear-gradient(90deg, #040711 0%, #0b132b 50%, #040711 100%); border-color: rgba(251, 191, 36, 0.55) !important; color: #f8fafc;" data-bs-theme="dark">
         <div class="card-body py-3 px-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div>
                 <div class="small fw-bold text-uppercase mb-1" style="color: #fde68a; letter-spacing: 0.06em;">
-                    <i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i> Second Star to the Right &bull; In Memoriam (1940&ndash;2026)
+                    <i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i> <?php echo $rsMemoriamEyebrow; ?>
                 </div>
                 <p class="mb-0 small" style="color: #e2e8f0;">
-                    Honoring <strong>Sir Patrick Stewart</strong> (July 13, 1940 &ndash; October 28, 2026)&mdash;the Captain of the <em>NCC-1701-D</em> who taught a kid watching weeknight television with his family to look up at the cosmos and wonder what is out there, inspiring <strong>The Stardust Engine</strong>, <em>&ldquo;Escape Velocity (Ad Astra),&rdquo;</em> and <em>The Twin Moons</em>.
+                    Remembering <strong>Sir Patrick Stewart</strong> (July 13, 1940 &ndash; October 28, 2026)&mdash;the Captain of the <em>NCC-1701-D</em> who taught a kid watching weeknight television with his family to look up at the cosmos and wonder what is out there, inspiring <strong>The Stardust Engine</strong>, <em>&ldquo;Escape Velocity (Ad Astra),&rdquo;</em> and <em>The Twin Moons</em>.
                 </p>
             </div>
             <div class="flex-shrink-0">

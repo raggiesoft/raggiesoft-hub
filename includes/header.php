@@ -114,7 +114,7 @@ $css_load_queue = [
     $cdn_root . "/common/vendor/daisyui/themes.css",
     $path_grid,
     $cdn_root . "/common/css/raggiesoft-logo.css",
-    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213a"
+    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213b"
 ];
 
 // 5. Critical Images (`<link rel="preload" as="image">`)
@@ -635,7 +635,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=<?php echo time(); ?>" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213a" defer></script>    
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213b" defer></script>    
     <style>
         .brand-font { font-family: <?php echo $brand_font_css; ?> !important; }
         
@@ -976,21 +976,48 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
           <li><a href="https://storetrainer.raggiesoft.com">💾 StoreTrainer</a></li>
           <li><a href="https://waystation.raggiesoft.com">🔮 Waystation</a></li>
           <li><a href="https://michaelpragsdale.com">👔 Portfolio &amp; Resume</a></li>
-          <?php /* Auto-expiring top-bar pill active during the 30-day Sir Patrick Stewart memorial window (`<= 2026-11-28`) */ ?>
-          <?php if (date('Y-m-d') <= '2026-11-28'): ?>
-          <li><a href="/in-memoriam" class="rs-network-memoriam-pill<?php echo $isMemoriamRoute ? ' is-active' : ''; ?>"<?php echo $isMemoriamRoute ? ' aria-current="page"' : ''; ?>>✦ In Memoriam</a></li>
+          <?php
+          // Timezone-locked (`America/New_York`) schedule for the "Second Star to the Right" tribute:
+          //   - `'initial'`:     Initial 30-day window (`<= 2026-11-28`).
+          //   - `'remembrance'`: Quiet 24-hour return on `2027-10-28` (1st anniversary) and
+          //                      every summer on `July 13` (`year >= 2027`, his birthday),
+          //                      or `?tribute=preview` (`?memoriam=preview`) for single-tab QA.
+          $rsHeaderEasternNow = new DateTimeImmutable('now', new DateTimeZone('America/New_York'));
+          $rsHeaderYmd = $rsHeaderEasternNow->format('Y-m-d');
+          $rsHeaderYear = (int) $rsHeaderEasternNow->format('Y');
+          $rsHeaderMd = $rsHeaderEasternNow->format('m-d');
+          $rsHeaderTributeParam = strtolower((string) ($_GET['tribute'] ?? $_GET['memoriam'] ?? ''));
+          $rsHeaderTributePreviewOn = in_array($rsHeaderTributeParam, ['1', 'true', 'on', 'preview'], true);
+          $rsHeaderTributePreviewOff = in_array($rsHeaderTributeParam, ['0', 'false', 'off', 'normal'], true);
+          $rsHeaderTributePhase = null;
+          if (!$rsHeaderTributePreviewOff) {
+              if ($rsHeaderTributePreviewOn) {
+                  $rsHeaderTributePhase = 'remembrance';
+              } elseif ($rsHeaderYmd <= '2026-11-28') {
+                  $rsHeaderTributePhase = 'initial';
+              } elseif ($rsHeaderYmd === '2027-10-28' || ($rsHeaderYear >= 2027 && $rsHeaderMd === '07-13')) {
+                  $rsHeaderTributePhase = 'remembrance';
+              }
+          }
+          $rsHeaderTributeLabel = ($rsHeaderTributePhase === 'initial')
+              ? 'In Memoriam: Sir Patrick Stewart (1940–2026)'
+              : 'Remembering Sir Patrick Stewart (1940–2026)';
+          $rsHeaderTributePill = ($rsHeaderTributePhase === 'initial') ? '✦ In Memoriam' : '✦ Tribute';
+          ?>
+          <?php if ($rsHeaderTributePhase !== null): ?>
+          <li><a href="/in-memoriam" class="rs-network-memoriam-pill<?php echo $isMemoriamRoute ? ' is-active' : ''; ?>"<?php echo $isMemoriamRoute ? ' aria-current="page"' : ''; ?>><?php echo $rsHeaderTributePill; ?></a></li>
           <?php endif; ?>
         </ul>
       </div>
     </nav>
 
-    <?php /* 30-Day "Second Star to the Right" Memorial Ribbon: Automatically sunsets after `2026-11-28` on both server (`date('Y-m-d')`) and client (`data-rs-memoriam-expires` read by `raggiesoft-network.js`), while `/in-memoriam` stays permanently archived */ ?>
-    <?php if (date('Y-m-d') <= '2026-11-28'): ?>
-    <div class="rs-memoriam-bar" data-rs-memoriam-expires="2026-11-28T23:59:59-05:00" role="region" aria-label="In Memoriam: Sir Patrick Stewart">
+    <?php /* "Second Star to the Right" Tribute Ribbon: Initial 30-day window (`<= 2026-11-28`) + 24-hour return on Oct 28, 2027 & every July 13 (`America/New_York`), synchronized 1:1 with `raggiesoft-network.js` */ ?>
+    <?php if ($rsHeaderTributePhase !== null): ?>
+    <div class="rs-memoriam-bar" data-rs-memoriam-phase="<?php echo htmlspecialchars($rsHeaderTributePhase); ?>" role="region" aria-label="<?php echo htmlspecialchars($rsHeaderTributeLabel); ?>">
       <div class="rs-memoriam-inner">
         <p class="rs-memoriam-text">
           <span class="rs-memoriam-star" aria-hidden="true">✦</span>
-          <strong class="rs-memoriam-label">In Memoriam: Sir Patrick Stewart (1940–2026)</strong>
+          <strong class="rs-memoriam-label"><?php echo htmlspecialchars($rsHeaderTributeLabel); ?></strong>
           <span class="rs-memoriam-sep" aria-hidden="true">—</span>
           <span class="rs-memoriam-quote">&ldquo;Thank you for teaching a kid watching weeknight television with his family to look up at the cosmos and wonder what is out there. <em>Ad Astra.</em>&rdquo;</span>
         </p>

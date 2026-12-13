@@ -20,15 +20,15 @@
  * behind *The Stardust Engine*, *"Escape Velocity (Ad Astra)"*, *The Twin Moons*,
  * *Starfield Calibration*, and *Caelum-IV* (`nebulae.raggiesoft.com`).
  *
- * SUNSET & ARCHIVAL LIFECYCLE (`$memoriamRibbonActive`):
- * - Through `2026-11-28`: `$memoriamRibbonActive = (date('Y-m-d') <= '2026-11-28')`
- *   evaluates to `true`, so the "Network Observatory Status" box notes that the
- *   30-day top-of-site `.rs-memoriam-bar` ribbon is currently active across all
- *   RaggieSoft websites.
- * - On and after `2026-11-29`: `$memoriamRibbonActive` flips automatically to
- *   `false` with zero manual redeployment needed! The top site ribbon sunsets,
- *   while THIS page (`/in-memoriam`) switches its status badge to "Permanent
- *   Archival Dedication" and stays online permanently.
+ * SUNSET, ANNUAL REMEMBRANCE, & ARCHIVAL LIFECYCLE (`$memoriamRibbonPhase`):
+ * - Through `2026-11-28` (`'initial'`): Initial 30-day top-of-site `.rs-memoriam-bar`
+ *   ribbon across all RaggieSoft websites.
+ * - `2027-10-28` (`'anniversary_2027'`): Quiet 24-hour network-wide return marking
+ *   one year since Sir Patrick Stewart's passing as *"Remembering Sir Patrick Stewart (1940–2026)"*.
+ * - Every `July 13` (`2027+`, `'birthday'`): Permanent annual 24-hour summer return
+ *   celebrating his birthday and the cosmic wonder his work inspired.
+ * - All other days (`null`): The top site ribbon rests while THIS page (`/in-memoriam`)
+ *   stands permanently in the RaggieSoft Mission Profile archive.
  *
  * WCAG 2.1 AA & CSS CUSTOM PROPERTIES (`--mem-*`):
  * - Defines semantic CSS variables (`--mem-surface`, `--mem-text`, `--mem-border-gold`,
@@ -85,10 +85,30 @@
 $pageTitle = "In Memoriam: Sir Patrick Stewart (1940–2026) | RaggieSoft";
 $pageTheme = "raggiesoft";
 
-// Check whether the 30-day active mourning window (through November 28, 2026) is currently active.
-// Because ISO 8601 dates (`YYYY-MM-DD`) sort lexicographically in chronological order,
-// `'2026-11-20' <= '2026-11-28'` is `true` while `'2026-11-29' <= '2026-11-28'` is `false`!
-$memoriamRibbonActive = (date('Y-m-d') <= '2026-11-28');
+// Resolve the active tribute window strictly in `America/New_York` Eastern Time:
+//   - `'initial'`:          Initial 30-day mourning window (`<= 2026-11-28`).
+//   - `'anniversary_2027'`: One-time 24-hour 1st anniversary on `2027-10-28`.
+//   - `'birthday'`:         Annual 24-hour summer birthday celebration on `July 13` (`2027+`),
+//                           or when previewed via `?tribute=preview`.
+//   - `null`:               Permanent archival state on all other days.
+$rsMemNow = new DateTimeImmutable('now', new DateTimeZone('America/New_York'));
+$rsMemYmd = $rsMemNow->format('Y-m-d');
+$rsMemYear = (int) $rsMemNow->format('Y');
+$rsMemMd = $rsMemNow->format('m-d');
+$rsMemParam = strtolower((string) ($_GET['tribute'] ?? $_GET['memoriam'] ?? ''));
+$rsMemPreviewOn = in_array($rsMemParam, ['1', 'true', 'on', 'preview'], true);
+$rsMemPreviewOff = in_array($rsMemParam, ['0', 'false', 'off', 'normal'], true);
+
+$memoriamRibbonPhase = null;
+if (!$rsMemPreviewOff) {
+    if ($rsMemYmd <= '2026-11-28') {
+        $memoriamRibbonPhase = 'initial';
+    } elseif ($rsMemYmd === '2027-10-28') {
+        $memoriamRibbonPhase = 'anniversary_2027';
+    } elseif ($rsMemPreviewOn || ($rsMemYear >= 2027 && $rsMemMd === '07-13')) {
+        $memoriamRibbonPhase = 'birthday';
+    }
+}
 ?>
 
 <style>
@@ -508,18 +528,26 @@ $memoriamRibbonActive = (date('Y-m-d') <= '2026-11-28');
           </ul>
         </div>
 
-        <?php /* Dynamic status notice driven by `$memoriamRibbonActive`: explains the 30-day active ribbon through `2026-11-28`, then flips automatically to permanent archival copy on `2026-11-29` */ ?>
+        <?php /* Dynamic status notice driven by `$memoriamRibbonPhase`: reflects the active 24-hour remembrance on Oct 28, 2027 & every July 13, or permanent archival copy on all other days */ ?>
         <div class="p-3 rounded-3 border" style="background-color: var(--mem-surface-elevated); border-color: var(--mem-border) !important;">
           <div class="small fw-bold text-uppercase mb-1" style="color: var(--mem-accent-gold);">
             <i class="ph-duotone ph-shooting-star me-1" aria-hidden="true"></i> Network Observatory Status
           </div>
-          <?php if ($memoriamRibbonActive): ?>
+          <?php if ($memoriamRibbonPhase === 'initial'): ?>
             <p class="small mb-0" style="color: var(--mem-text-secondary);">
               <strong>30-Day Network-Wide Tribute Active (Oct 28 &ndash; Nov 28, 2026):</strong> All RaggieSoft properties currently carry the top-of-site <em>&ldquo;Second Star to the Right&rdquo;</em> memorial ribbon. After November 28, 2026, the top ribbon will sunset automatically while this dedication page remains permanently in the archive.
             </p>
+          <?php elseif ($memoriamRibbonPhase === 'anniversary_2027'): ?>
+            <p class="small mb-0" style="color: var(--mem-text-secondary);">
+              <strong>First-Year Remembrance Active (October 28, 2027):</strong> Today across the RaggieSoft network, our <em>&ldquo;Second Star to the Right&rdquo;</em> ribbon returns for twenty-four hours to mark one year since Sir Patrick Stewart&rsquo;s passing&mdash;continuing each summer on his July 13 birthday.
+            </p>
+          <?php elseif ($memoriamRibbonPhase === 'birthday'): ?>
+            <p class="small mb-0" style="color: var(--mem-text-secondary);">
+              <strong>Annual Birthday Remembrance Active (July 13):</strong> Today across the RaggieSoft network, our <em>&ldquo;Second Star to the Right&rdquo;</em> ribbon returns for twenty-four hours in celebration of Sir Patrick Stewart&rsquo;s July 13 birthday and the lifelong sense of cosmic wonder his work inspired.
+            </p>
           <?php else: ?>
             <p class="small mb-0" style="color: var(--mem-text-secondary);">
-              <strong>Permanent Archival Dedication:</strong> Following our 30-day network-wide mourning ribbon (Oct 28 &ndash; Nov 28, 2026), this page stands permanently in the RaggieSoft Mission Profile archive in gratitude for a lifetime of inspiration.
+              <strong>Permanent Archival Dedication &amp; Annual July 13 Return:</strong> Following our initial 30-day tribute (Oct 28 &ndash; Nov 28, 2026), this page stands permanently in the RaggieSoft Mission Profile archive&mdash;returning across the network for twenty-four hours on October 28, 2027, and every summer on Sir Patrick Stewart&rsquo;s July 13 birthday.
             </p>
           <?php endif; ?>
         </div>
