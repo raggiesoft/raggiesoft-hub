@@ -217,9 +217,33 @@ if (empty($rsCloudbrookUpdates)) {
     }
 
     [data-bs-theme="dark"] .rs-ed-flag-pill.is-active {
-        background-color: #2563eb;
+        background-color: #1d4ed8;
         color: #ffffff;
         border-color: #93c5fd;
+    }
+
+    /* Inline WCAG 2.1 AAA Dark-Mode Button Safeguard (mirrors `raggiesoft-grid.css?v=20261213e`
+       so `.btn-neutral.btn-outline` and `.btn-primary` never fall back to DaisyUI's `#08080a`
+       dark neutral token even if a visitor's browser cached an older stylesheet) */
+    [data-bs-theme="dark"] .btn.btn-neutral.btn-outline,
+    [data-theme="dark"] .btn.btn-neutral.btn-outline {
+        background-color: rgba(30, 41, 59, 0.72) !important;
+        color: #f8fafc !important;
+        border-color: #94a3b8 !important;
+    }
+    [data-bs-theme="dark"] .btn.btn-neutral.btn-outline:hover,
+    [data-bs-theme="dark"] .btn.btn-neutral.btn-outline:focus-visible,
+    [data-theme="dark"] .btn.btn-neutral.btn-outline:hover,
+    [data-theme="dark"] .btn.btn-neutral.btn-outline:focus-visible {
+        background-color: #f8fafc !important;
+        color: #0b0f19 !important;
+        border-color: #ffffff !important;
+    }
+    [data-bs-theme="dark"] .btn.btn-primary:not(.btn-outline):not(.btn-ghost),
+    [data-theme="dark"] .btn.btn-primary:not(.btn-outline):not(.btn-ghost) {
+        background-color: #4338ca !important;
+        color: #ffffff !important;
+        border-color: #6366f1 !important;
     }
 
     /* Featured Right-Column Valdaura / Pieralta Triptych Showcase Card */

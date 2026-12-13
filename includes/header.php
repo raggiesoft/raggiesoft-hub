@@ -116,7 +116,7 @@ $css_font_parts = array_map(function($font) {
 $brand_font_css = implode(', ', $css_font_parts);
 
 // 3. Path Definitions
-$path_grid = $cdn_root . "/common/css/raggiesoft-grid.css";
+$path_grid = $cdn_root . "/common/css/raggiesoft-grid.css?v=20261213e";
 
 // 4. Build CSS Queue (Self-Hosted DaisyUI 5 + RaggieSoft Grid & Network Bar)
 // Loaded in strict cascade order so `raggiesoft-grid.css` and `raggiesoft-network.css`
