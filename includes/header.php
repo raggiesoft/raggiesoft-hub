@@ -304,14 +304,8 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <meta name="twitter:image" content="<?php echo htmlspecialchars($resolvedOgImage); ?>">
     <meta name="twitter:image:alt" content="<?php echo htmlspecialchars($resolvedOgImageAlt); ?>">
 
-    <?php /* `<link rel="canonical">` uses clean slug-free URLs, while `hreflang` exposes `?lang=<code>` alternates for all 9 localized Hub editions */ ?>
+    <?php /* Canonical URL uses clean slug-free `en-US` paths */ ?>
     <link rel="canonical" href="<?php echo htmlspecialchars($resolvedCanonical); ?>">
-    <?php if ($rsBaseUri === '/'): ?>
-    <?php foreach ($rsAllLocales as $altCode => $altDef): ?>
-    <link rel="alternate" hreflang="<?php echo htmlspecialchars($altDef['hreflang']); ?>" href="<?php echo htmlspecialchars($canonicalHost . ($altCode === 'en-us' ? '/' : ('/?lang=' . rawurlencode($altCode)))); ?>">
-    <?php endforeach; ?>
-    <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($canonicalHost . '/'); ?>">
-    <?php endif; ?>
 
     <?php
     // =========================================================================

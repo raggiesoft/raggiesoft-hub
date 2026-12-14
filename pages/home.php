@@ -4,22 +4,19 @@
  * READ-ALONG TEACHING GUIDE (100-LEVEL COURSE EDITION)
  * ============================================================================
  * File: /pages/home.php
- * Role: Refreshed Multilingual Editorial Homepage ("The RaggieSoft Cultural House")
+ * Role: Editorial Homepage ("The RaggieSoft Cultural House" — `en-US` Standard)
  * Route Manifests:
  *   - `/data/routes/core.json` -> `"/"` (`"view": "pages/home"`)
- *   - `/data/routes/locales.json` -> `"/x-valdauran"`, `"/fr-ca"`, `"/en-gb"`,
- *     `"/en-ca"`, `"/de"`, `"/fr"`, `"/cs"`, `"/la"` (`"view": "pages/home"`)
  *
  * WHAT THIS FILE DOES (PLAIN-ENGLISH OVERVIEW):
  *   Serves the front door of the RaggieSoft network (`https://raggiesoft.com/`)
- *   as a warm, story-first editorial cultural house — replacing the retired
- *   50/50 split screen so visitors immediately see real novels, original albums,
- *   interactive worlds, calm desktop apps, and the latest dispatches from
- *   Hallie Sutton & Jonah Holbrook in Cloudbrook Hollow:
- *     1. Editorial Welcome Hero & Valdaura World Marquee:
- *        - Welcomes readers and listeners in all 9 languages, with an integrated
- *          language bar that remembers your choice across the entire RaggieSoft
- *          network (`rs_valdaura_locale` on `.raggiesoft.com`).
+ *   in English (US) as a warm, story-first editorial cultural house — so visitors
+ *   immediately see real novels, original albums, interactive worlds, calm desktop
+ *   apps, and the latest dispatches from Hallie Sutton & Jonah Holbrook in
+ *   Cloudbrook Hollow:
+ *     1. Editorial Welcome Hero & Featured *Keys to Pieralta* World Marquee:
+ *        - Welcomes readers and listeners directly into books, music, companion
+ *          worlds, and desktop apps without a multi-language switcher strip.
  *        - Highlights *The Keys to Pieralta*, *Republica de Valdaura* (and
  *          *Lexicòn Valdauràn*), and *Castèld de Pieralta* right above the fold.
  *        - Includes a slim, dignified Builder & Portfolio strip for visitors
@@ -43,9 +40,6 @@
  * ============================================================================
  */
 
-$rsHomeLocale = rsHubActiveLocale();
-$rsHomeLocaleDef = rsHubActiveLocaleDef();
-$rsHomeAllLocales = rsHubLocaleDefinitions();
 $pageTitle = rsHubT('meta.pageTitle');
 
 /**
@@ -95,12 +89,12 @@ foreach ($rsFeedCandidates as $candidatePath) {
 if (empty($rsCloudbrookUpdates)) {
     $rsCloudbrookUpdates = [
         [
-            'title' => 'Nine Languages on the RaggieSoft Front Door — Connected to Valdaura & Castèld de Pieralta',
-            'summary' => 'Browse RaggieSoft.com in nine languages remembered automatically across Republica de Valdaura and Castèld de Pieralta.',
+            'title' => 'A Clearer English Home & Valdauràn Lore Toggle Across RaggieSoft',
+            'summary' => 'Standardized RaggieSoft websites and direct email notes on English (US), while keeping our constructed Valdauràn language toggle right at home on Republica de Valdaura and Castèld de Pieralta.',
             'url' => 'https://updates.raggiesoft.com/',
-            'date' => 'Dec 13, 2026',
+            'date' => 'Dec 14, 2026',
             'image' => $cdnBaseUrl . '/raggiesoft-books/images/scenes/pieralta/e004-c004-p001-four-cousins-ramparts.jpg',
-            'tags' => ['Websites', 'Books & Crossroads'],
+            'tags' => ['Websites'],
         ],
     ];
 }
@@ -162,64 +156,6 @@ if (empty($rsCloudbrookUpdates)) {
         line-height: 1.66;
         max-width: 44rem;
         color: var(--bs-secondary-color, var(--bs-body-color));
-    }
-
-    /* Integrated At-Home 9-Language Strip Inside Hero */
-    .rs-ed-lang-box {
-        border-radius: 0.9rem;
-        padding: 0.85rem 1rem;
-        background-color: rgba(100, 116, 139, 0.06);
-        border: 1px solid rgba(100, 116, 139, 0.24);
-    }
-
-    [data-bs-theme="dark"] .rs-ed-lang-box {
-        background-color: rgba(15, 23, 42, 0.72);
-        border-color: rgba(148, 163, 184, 0.26);
-    }
-
-    .rs-ed-flag-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-    }
-
-    .rs-ed-flag-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.32rem 0.65rem;
-        border-radius: 999px;
-        font-size: 0.79rem;
-        font-weight: 600;
-        text-decoration: none;
-        background-color: var(--bs-body-bg);
-        color: var(--bs-body-color);
-        border: 1px solid rgba(100, 116, 139, 0.32);
-        transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .rs-ed-flag-pill:hover,
-    .rs-ed-flag-pill:focus-visible {
-        border-color: #1d4f91;
-        transform: translateY(-1px);
-    }
-
-    [data-bs-theme="dark"] .rs-ed-flag-pill:hover,
-    [data-bs-theme="dark"] .rs-ed-flag-pill:focus-visible {
-        border-color: #7dd3fc;
-    }
-
-    .rs-ed-flag-pill.is-active {
-        background-color: #1d4f91;
-        color: #ffffff;
-        border-color: #1d4f91;
-        font-weight: 700;
-    }
-
-    [data-bs-theme="dark"] .rs-ed-flag-pill.is-active {
-        background-color: #1d4ed8;
-        color: #ffffff;
-        border-color: #93c5fd;
     }
 
     /* Inline WCAG 2.1 AAA Dark-Mode Button Safeguard (mirrors `raggiesoft-grid.css?v=20261213e`
@@ -485,7 +421,6 @@ if (empty($rsCloudbrookUpdates)) {
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .rs-ed-flag-pill,
         .rs-book-jacket-card,
         .rs-band-card,
         .card.constellation-wa-card {
@@ -513,7 +448,7 @@ if (empty($rsCloudbrookUpdates)) {
           <?php echo htmlspecialchars(rsHubT('editorial.heroLead')); ?>
         </p>
 
-        <div class="d-flex flex-wrap gap-2 mb-4">
+        <div class="d-flex flex-wrap gap-2">
           <a href="https://books.raggiesoft.com/" class="btn btn-primary fw-bold px-4">
             <i class="ph-duotone ph-book-open me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.ctaBooks')); ?>
           </a>
@@ -527,36 +462,9 @@ if (empty($rsCloudbrookUpdates)) {
             <i class="ph-duotone ph-desktop me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.ctaApps')); ?>
           </a>
         </div>
-
-        <?php /* At-Home 9-Language Welcome Bar — Remembers Preference Across the Entire RaggieSoft Network */ ?>
-        <div class="rs-ed-lang-box">
-          <div class="small fw-bold text-body mb-2">
-            <i class="ph-duotone ph-translate text-primary me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.langBarLabel')); ?>
-          </div>
-          <div class="rs-ed-flag-row" role="group" aria-label="<?php echo htmlspecialchars(rsHubT('meta.langMenuLabel')); ?>">
-            <?php foreach ($rsHomeAllLocales as $locCode => $locMeta): ?>
-              <?php
-                $isPillActive = ($locCode === $rsHomeLocale);
-                $pillHref = rsHubHref('/', $locCode, true);
-              ?>
-              <a
-                href="<?php echo htmlspecialchars($pillHref); ?>"
-                data-set-locale="<?php echo htmlspecialchars($locCode); ?>"
-                hreflang="<?php echo htmlspecialchars($locMeta['hreflang']); ?>"
-                lang="<?php echo htmlspecialchars($locMeta['htmlLang']); ?>"
-                <?php echo !empty($locMeta['suppressTranslate']) ? 'translate="no"' : ''; ?>
-                class="rs-ed-flag-pill<?php echo $isPillActive ? ' is-active' : ''; ?><?php echo !empty($locMeta['suppressTranslate']) ? ' notranslate' : ''; ?>"
-                <?php echo $isPillActive ? 'aria-current="true"' : ''; ?>
-              >
-                <?php echo rsHubFlagSvg($locCode); ?>
-                <span><?php echo htmlspecialchars($locMeta['nativeName']); ?></span>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        </div>
       </div>
 
-      <?php /* Right Column: Featured Multilingual World Marquee (The Keys to Pieralta + Republica de Valdaura + Castèld de Pieralta) */ ?>
+      <?php /* Right Column: Featured Companion World Marquee (The Keys to Pieralta + Republica de Valdaura + Castèld de Pieralta) */ ?>
       <div class="col-12 col-lg-5">
         <div class="rs-ed-marquee-card">
           <div style="position: relative; aspect-ratio: 16 / 9; background-color: #0b1120; overflow: hidden;">
