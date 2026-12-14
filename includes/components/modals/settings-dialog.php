@@ -59,9 +59,10 @@
             </div>
         </div>
 
-        <div class="modal-action d-flex gap-2 justify-content-end">
-            <button type="button" class="btn btn-neutral btn-sm close-settings-btn">Close</button>
+        <div class="modal-action d-flex flex-wrap gap-2 justify-content-end">
+            <a href="https://settings.raggiesoft.com" class="btn btn-primary btn-sm" data-no-spa="true">All RaggieSoft Settings</a>
             <button type="button" class="btn btn-outline btn-primary btn-sm reset-settings-btn">Reset to Default</button>
+            <button type="button" class="btn btn-neutral btn-sm close-settings-btn">Close</button>
         </div>
     </div>
     <form method="dialog" class="modal-backdrop">
@@ -126,6 +127,9 @@
                     currentSettings.theme = radio.value;
                     applySetting('theme', radio.value);
                     localStorage.setItem('raggiesoft-site-settings', JSON.stringify(currentSettings));
+                    if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+                        window.RaggieSoftSettings.set({ general: { colorMode: radio.value } });
+                    }
                 }
             });
         });
