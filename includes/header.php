@@ -126,7 +126,7 @@ $css_load_queue = [
     $cdn_root . "/common/vendor/daisyui/themes.css",
     $path_grid,
     $cdn_root . "/common/css/raggiesoft-logo.css",
-    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213d"
+    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213f"
 ];
 
 // 5. Critical Images (`<link rel="preload" as="image">`)
@@ -717,17 +717,18 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,400&family=M+PLUS+Rounded+1c:wght@400;700&family=Titillium+Web:wght@400;700&display=swap" rel="stylesheet">
 
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213d" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213f" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213d" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213f" defer></script>
     <script>
     // =========================================================================
     // CROSS-DOMAIN LANGUAGE PREFERENCE SYNC (`raggiesoft.com` <-> `valdaura.` <-> `pieralta.`)
     // =========================================================================
     // Keeps `rs_valdaura_locale` synchronized across both `localStorage` and the
-    // shared `.raggiesoft.com` parent-domain cookie (`Domain=.raggiesoft.com`) so
-    // switching languages on RaggieSoft Hub, Republica de Valdaura, or Castèld de
-    // Pieralta remembers the visitor's preference across all three properties!
+    // shared `.raggiesoft.com` parent-domain cookie (`Domain=.raggiesoft.com`),
+    // cleans temporary `?lang=` switch parameters from the URL bar, and reconciles
+    // open tabs immediately whenever the visitor changes language on another
+    // RaggieSoft Network property!
     (function() {
         var COOKIE_KEY = 'rs_valdaura_locale';
         var VALID = {
@@ -735,16 +736,20 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
             'en-gb': true, 'en-ca': true, 'de': true,
             'fr': true, 'cs': true, 'la': true
         };
-        var explicitFromServer = <?php echo json_encode($rsExplicitLocale); ?>;
-        var hasServerPref = <?php echo !empty($GLOBALS['RS_HUB_I18N']['hasPreference']) ? 'true' : 'false'; ?>;
         var activeFromServer = <?php echo json_encode($rsActiveLocale); ?>;
 
         function readCookie() {
             try {
-                var m = document.cookie.match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
-                var val = m ? decodeURIComponent(m[1]).toLowerCase() : '';
-                return VALID[val] ? val : '';
-            } catch (e) { return ''; }
+                var parts = (document.cookie || '').split(';');
+                for (var i = 0; i < parts.length; i++) {
+                    var kv = parts[i].trim();
+                    if (kv.indexOf(COOKIE_KEY + '=') === 0) {
+                        var val = decodeURIComponent(kv.slice(COOKIE_KEY.length + 1)).toLowerCase();
+                        if (VALID[val]) return val;
+                    }
+                }
+            } catch (e) {}
+            return '';
         }
 
         function writeSharedLocale(code) {
@@ -761,30 +766,70 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
             } catch (e2) {}
         }
 
-        // 1. If the server resolved an explicit URL locale or valid cookie, mirror it into `localStorage`:
-        if (explicitFromServer && VALID[explicitFromServer]) {
-            writeSharedLocale(explicitFromServer);
-        } else if (hasServerPref && VALID[activeFromServer]) {
-            try { localStorage.setItem(COOKIE_KEY, activeFromServer); } catch (e3) {}
-        } else {
-            // 2. Fallback recovery: if `.raggiesoft.com` cookie was absent on the first request,
-            //    check whether `localStorage` on `raggiesoft.com` still holds a saved language:
-            try {
-                var stored = (localStorage.getItem(COOKIE_KEY) || '').toLowerCase();
-                if (VALID[stored] && !readCookie()) {
-                    writeSharedLocale(stored);
-                    if (stored !== 'en-us' && window.location.pathname === '/') {
-                        window.location.replace('/' + stored + (window.location.search || '') + (window.location.hash || ''));
-                        return;
-                    }
-                }
-            } catch (e4) {}
+        function stripLocalePrefix(pathname) {
+            var p = pathname || '/';
+            var m = p.match(/^\/([a-z]{2}(?:-[a-z]{2})?|x-valdauran)(\/.*)?$/i);
+            if (m && VALID[m[1].toLowerCase()]) {
+                return m[2] || '/';
+            }
+            return p;
         }
 
-        // 3. Capture-phase click handler on `[data-set-locale]` links:
+        // 1. Clean temporary `?lang=` / `?locale=` switch query parameter from the address bar:
+        var hasExplicitQuerySwitch = false;
+        try {
+            if (window.location.search) {
+                var sp = new URLSearchParams(window.location.search);
+                var ql = (sp.get('lang') || sp.get('locale') || '').toLowerCase();
+                if (VALID[ql]) {
+                    hasExplicitQuerySwitch = true;
+                    writeSharedLocale(ql);
+                    sp.delete('lang');
+                    sp.delete('locale');
+                    var rem = sp.toString();
+                    var cleanUrl = window.location.pathname + (rem ? ('?' + rem) : '') + (window.location.hash || '');
+                    if (window.history && typeof window.history.replaceState === 'function') {
+                        window.history.replaceState({ url: cleanUrl }, document.title, cleanUrl);
+                    }
+                }
+            }
+        } catch (e0) {}
+
+        // 2. Ensure the shared `.raggiesoft.com` cookie & `localStorage` mirror the active locale:
+        if (!hasExplicitQuerySwitch) {
+            var currentCookie = readCookie();
+            if (currentCookie && VALID[currentCookie]) {
+                try { localStorage.setItem(COOKIE_KEY, currentCookie); } catch (e3) {}
+            } else if (VALID[activeFromServer]) {
+                writeSharedLocale(activeFromServer);
+            }
+        }
+
+        // 3. Cross-Tab & BFCache Live Reconciliation:
+        //    If the user switches languages on Valdaura, Castèld de Pieralta, or another tab's
+        //    Network Bar and returns to this open `raggiesoft.com` tab, align immediately!
+        function reconcileWithNetworkCookie() {
+            var latest = readCookie();
+            if (!latest || !VALID[latest]) return;
+            var currentDomLocale = (document.documentElement.getAttribute('data-site-locale') || '').toLowerCase();
+            if (currentDomLocale && latest !== currentDomLocale) {
+                var baseSub = stripLocalePrefix(window.location.pathname);
+                var nextPath = (latest === 'en-us')
+                    ? baseSub
+                    : ('/' + latest + (baseSub === '/' ? '' : baseSub));
+                window.location.replace(nextPath + (window.location.search || '') + (window.location.hash || ''));
+            }
+        }
+
+        window.addEventListener('pageshow', function() { reconcileWithNetworkCookie(); });
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') reconcileWithNetworkCookie();
+        });
+
+        // 4. Capture-phase click handler on `[data-set-locale]` links:
         //    Fires BEFORE `elara-spa.js`'s bubble-phase click listener so the shared
         //    `.raggiesoft.com` cookie and `localStorage` are updated BEFORE `fetch()` runs!
-        document.addEventListener('click', function(ev) {
+        function onSetLocaleInteraction(ev) {
             var trigger = ev.target && ev.target.closest ? ev.target.closest('[data-set-locale]') : null;
             if (!trigger) return;
             var chosen = (trigger.getAttribute('data-set-locale') || '').toLowerCase();
@@ -793,7 +838,9 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
                 var openDetails = trigger.closest('details[open]');
                 if (openDetails) openDetails.removeAttribute('open');
             }
-        }, true);
+        }
+        document.addEventListener('click', onSetLocaleInteraction, true);
+        document.addEventListener('auxclick', onSetLocaleInteraction, true);
     })();
     </script>    
     <style>
