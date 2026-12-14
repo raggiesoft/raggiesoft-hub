@@ -225,6 +225,10 @@ $rsPickerLocales = rsHubLocaleDefinitions();
 
     <div class="mt-2 pt-2 border-top">
       <div class="rs-hub-locale-portal-strip mb-2">
+        <a href="https://music.raggiesoft.com/" class="rs-hub-locale-portal-chip">
+          <i class="ph-duotone ph-headphones text-error" aria-hidden="true"></i>
+          <span>The Listening Room</span>
+        </a>
         <a href="<?php echo htmlspecialchars(rsHubSisterPortalHref('https://valdaura.raggiesoft.com')); ?>" class="rs-hub-locale-portal-chip">
           <i class="ph-duotone ph-mountains text-primary" aria-hidden="true"></i>
           <span lang="x-valdauran" translate="no">Republica de Valdaura</span>
