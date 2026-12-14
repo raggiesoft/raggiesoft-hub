@@ -249,17 +249,25 @@ function rsHubPersistSharedCookie(string $localeCode): void
  * strips any leading `/<locale>` segment so Elara's route table resolves the base view cleanly,
  * and stores the active locale context in `$GLOBALS['RS_HUB_I18N']`.
  */
+/**
+ * Inspects a normalized request URI (e.g., `/`, `/about`, `/in-memoriam`, or a
+ * legacy `/fr-ca/about` slug URL), resolves the active locale strictly from
+ * `?lang=<code>` (explicit switch) or `$_COOKIE['rs_valdaura_locale']` (network-wide
+ * `.raggiesoft.com` preference), permanently `301`-redirects any legacy `/<locale>`
+ * path slug to its clean slug-free canonical URL, and stores the active locale
+ * context in `$GLOBALS['RS_HUB_I18N']`.
+ */
 function rsHubResolveRequestLocale(string $requestUri): string
 {
     $defs = rsHubLocaleDefinitions();
-    $pathLocale = null;
+    $legacyPathLocale = null;
     $cleanUri = $requestUri;
 
-    // 1. Check for leading URL path prefix (`/x-valdauran`, `/fr-ca/about`, `/en-us`, etc.):
+    // 1. Detect and strip any legacy leading `/<locale>` path prefix (`/x-valdauran`, `/fr-ca/about`, `/en-us`, etc.):
     if (preg_match('#^/([a-z]{2}(?:-[a-z]{2})?|x-valdauran)(/.*)?$#i', $requestUri, $m)) {
         $candidate = strtolower($m[1]);
         if (isset($defs[$candidate])) {
-            $pathLocale = $candidate;
+            $legacyPathLocale = $candidate;
             $rest = isset($m[2]) && $m[2] !== '' ? $m[2] : '/';
             $cleanUri = (strlen($rest) > 1) ? rtrim($rest, '/') : '/';
         }
@@ -273,63 +281,34 @@ function rsHubResolveRequestLocale(string $requestUri): string
     $cookieLang = strtolower(trim((string) ($_COOKIE[RS_HUB_LOCALE_COOKIE] ?? '')));
     $hasValidCookie = ($cookieLang !== '' && isset($defs[$cookieLang]));
 
-    $buildCanonicalLocalePath = static function (string $localeCode, string $baseCleanUri) use ($defs): string {
-        if ($localeCode === 'en-us') {
-            return $baseCleanUri;
-        }
-        $prefix = $defs[$localeCode]['urlPrefix'] ?? '';
-        return $prefix . ($baseCleanUri === '/' ? '' : $baseCleanUri);
-    };
-
     if ($queryLang !== null) {
-        // Explicit language switch via header menu, hero pill, or Network Bar (`?lang=<code>`):
         $activeCode = $queryLang;
-        $hasUserPreference = true;
         rsHubPersistSharedCookie($activeCode);
-
-        // If the URL path still carries a different locale prefix (e.g. `/fr-ca?lang=en-us` or `/de/about?lang=fr-ca`),
-        // redirect immediately to the matching canonical path in web HTTP requests:
-        $expectedPathLocale = ($activeCode === 'en-us') ? null : $activeCode;
-        if ($pathLocale !== $expectedPathLocale && PHP_SAPI !== 'cli' && !headers_sent()) {
-            header('Cache-Control: no-store, private');
-            header('Location: ' . $buildCanonicalLocalePath($activeCode, $cleanUri), true, 302);
-            exit;
-        }
     } elseif ($hasValidCookie) {
-        // Sitewide `.raggiesoft.com` cookie exists! Never let a stale URL path slug (e.g. an old
-        // `/fr-ca` tab or bookmark after switching to `de` or `en-us` on Valdaura/Pieralta) overwrite
-        // the visitor's active network-wide language setting:
         $activeCode = $cookieLang;
-        $hasUserPreference = true;
-
-        if ($pathLocale !== null && $pathLocale !== $cookieLang && PHP_SAPI !== 'cli' && !headers_sent()) {
-            header('Cache-Control: no-store, private');
-            header('Location: ' . $buildCanonicalLocalePath($cookieLang, $cleanUri), true, 302);
-            exit;
-        }
+    } elseif ($legacyPathLocale !== null) {
+        // First-time visitor arriving via an older shared `/fr-ca` link with no cookie yet:
+        // adopt that language once before redirecting to the clean slug-free URL!
+        $activeCode = $legacyPathLocale;
+        rsHubPersistSharedCookie($activeCode);
     } else {
-        // First-time visitor (or search crawler without cookies): serve the requested locale
-        // (`$pathLocale` or Hub default `'en-us'`) with zero redirects, and stamp the shared
-        // `.raggiesoft.com` cookie so hopping to `valdaura.` or `pieralta.` remembers it immediately!
-        $activeCode = $pathLocale ?? 'en-us';
-        $hasUserPreference = true;
+        $activeCode = 'en-us';
         rsHubPersistSharedCookie($activeCode);
     }
 
-    $explicitLocale = $queryLang ?? $pathLocale;
-
-    // Determine URL prefix for internal links: keep clean bare `/` for `en-us`,
-    // and `/<locale>` when active locale is one of the 8 non-default languages!
-    $activePrefix = ($activeCode !== 'en-us')
-        ? ($defs[$activeCode]['urlPrefix'] ?? '')
-        : '';
+    // 4. Permanently `301`-redirect any legacy `/<locale>/...` path to the clean slug-free URL:
+    if ($legacyPathLocale !== null && PHP_SAPI !== 'cli' && !headers_sent()) {
+        header('Cache-Control: private, no-cache');
+        header('Location: ' . $cleanUri, true, 301);
+        exit;
+    }
 
     $GLOBALS['RS_HUB_I18N'] = [
         'code' => $activeCode,
-        'explicitCode' => $explicitLocale,
-        'hasPreference' => $hasUserPreference,
+        'explicitCode' => $queryLang,
+        'hasPreference' => true,
         'baseUri' => $cleanUri,
-        'urlPrefix' => $activePrefix,
+        'urlPrefix' => '',
         'def' => $defs[$activeCode],
     ];
 
@@ -368,61 +347,41 @@ function rsHubBaseUri(): string
 }
 
 /**
- * Builds an internal `raggiesoft.com` link for `$basePath` (e.g., `'/'`, `'/about'`),
- * preserving the active locale prefix (or switching to `$targetLocale` when building
- * flag-switcher links!).
+ * Builds an internal `raggiesoft.com` link for `$basePath` (e.g., `'/'`, `'/about'`).
  *
- * Notice: Whenever `$isExplicitSwitch = true` (used on every language-picker option),
- * we append `?lang=<targetLocale>` across ALL 9 languages so the server and sibling
- * portals distinguish an intentional language change from a stale bookmarked URL slug!
- * Client JS (`header.php` & `elara-spa.js`) immediately strips `?lang=` via
- * `history.replaceState` so the address bar stays clean.
+ * All public URLs on `raggiesoft.com` are now 100% clean and slug-free (`/`, `/about`,
+ * `/in-memoriam`), while language-switcher options (`$targetLocale !== null` /
+ * `$isExplicitSwitch = true`) pass `?lang=<targetLocale>` to update the shared
+ * `.raggiesoft.com` cookie (and immediately clean `?lang=` from the address bar via
+ * `history.replaceState`).
  */
 function rsHubHref(string $basePath = '/', ?string $targetLocale = null, bool $isExplicitSwitch = false): string
 {
     $defs = rsHubLocaleDefinitions();
     $normalizedPath = ($basePath === '' || $basePath === '/') ? '/' : ('/' . ltrim($basePath, '/'));
 
-    if ($targetLocale !== null && isset($defs[$targetLocale])) {
-        $prefix = $defs[$targetLocale]['urlPrefix'];
-        $dest = ($targetLocale === 'en-us')
-            ? $normalizedPath
-            : ($prefix . ($normalizedPath === '/' ? '' : $normalizedPath));
-        if ($isExplicitSwitch) {
-            return $dest . (str_contains($dest, '?') ? '&' : '?') . 'lang=' . rawurlencode($targetLocale);
-        }
-        return $dest;
+    if ($targetLocale !== null && isset($defs[$targetLocale]) && $isExplicitSwitch) {
+        return $normalizedPath . (str_contains($normalizedPath, '?') ? '&' : '?') . 'lang=' . rawurlencode($targetLocale);
     }
 
-    rsHubActiveLocale();
-    $activeCode = $GLOBALS['RS_HUB_I18N']['code'] ?? 'en-us';
-    if ($activeCode !== 'en-us') {
-        $prefix = $defs[$activeCode]['urlPrefix'] ?? '';
-        return $prefix . ($normalizedPath === '/' ? '' : $normalizedPath);
-    }
     return $normalizedPath;
 }
 
 /**
- * Builds a language-synchronized cross-domain link to `https://valdaura.raggiesoft.com`
+ * Builds a clean, slug-free cross-domain link to `https://valdaura.raggiesoft.com`
  * or `https://pieralta.raggiesoft.com`!
  *
- * Always routes directly to `https://<portal>/<activeLocale><subPath>` for all 8
- * shared portal languages (including default `en-us` -> `/en-us` and `x-valdauran` -> `/x-valdauran`)
- * so Valdaura and Castèld de Pieralta open immediately in the exact same language
- * shown on `raggiesoft.com`!
+ * Because Nginx on both `valdaura.raggiesoft.com` and `pieralta.raggiesoft.com` now
+ * resolves the visitor's localized HTML directly from the shared `.raggiesoft.com`
+ * cookie (`rs_valdaura_locale`), cross-portal links never need `/<locale>` URL slugs!
  */
 function rsHubSisterPortalHref(string $portalOrigin, string $subPath = '/', ?string $localeOverride = null): string
 {
-    $defs = rsHubLocaleDefinitions();
     $origin = rtrim($portalOrigin, '/');
     $cleanSub = ($subPath === '' || $subPath === '/') ? '/' : ('/' . ltrim($subPath, '/'));
-
-    rsHubActiveLocale();
-    $code = $localeOverride ?? ($GLOBALS['RS_HUB_I18N']['code'] ?? 'en-us');
-
-    if (isset($defs[$code]) && !empty($defs[$code]['portalSynced'])) {
-        return $origin . '/' . $code . ($cleanSub === '/' ? '' : $cleanSub);
+    if ($localeOverride !== null && $localeOverride !== '') {
+        $base = $origin . ($cleanSub === '/' ? '/' : $cleanSub);
+        return $base . (str_contains($base, '?') ? '&' : '?') . 'lang=' . rawurlencode($localeOverride);
     }
     return $origin . ($cleanSub === '/' ? '/' : $cleanSub);
 }

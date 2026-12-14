@@ -106,6 +106,7 @@ require_once ROOT_PATH . '/includes/i18n/hub-locales.php';
 $raw_request_uri = $request_uri;
 $request_uri = rsHubResolveRequestLocale($raw_request_uri);
 if (!headers_sent()) {
+    header('Cache-Control: private, no-cache');
     header('Vary: Cookie');
 }
 

@@ -126,7 +126,7 @@ $css_load_queue = [
     $cdn_root . "/common/vendor/daisyui/themes.css",
     $path_grid,
     $cdn_root . "/common/css/raggiesoft-logo.css",
-    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213f"
+    $cdn_root . "/common/css/raggiesoft-network.css?v=20261213g"
 ];
 
 // 5. Critical Images (`<link rel="preload" as="image">`)
@@ -240,8 +240,6 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     $canonicalHost = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'raggiesoft.com');
     if ($isMemoriamRoute) {
         $resolvedCanonical = $canonicalHost . '/in-memoriam';
-    } elseif ($rsBaseUri === '/' && $rsExplicitLocale !== null && $rsExplicitLocale !== 'en-us') {
-        $resolvedCanonical = $canonicalHost . $rsLocaleDef['urlPrefix'];
     } else {
         $resolvedCanonical = $canonicalHost . $rsBaseUri;
     }
@@ -305,11 +303,11 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <meta name="twitter:image" content="<?php echo htmlspecialchars($resolvedOgImage); ?>">
     <meta name="twitter:image:alt" content="<?php echo htmlspecialchars($resolvedOgImageAlt); ?>">
 
-    <?php /* `<link rel="canonical">` prevents duplicate-content SEO penalties, while `hreflang` connects all 9 localized Hub front-door editions */ ?>
+    <?php /* `<link rel="canonical">` uses clean slug-free URLs, while `hreflang` exposes `?lang=<code>` alternates for all 9 localized Hub editions */ ?>
     <link rel="canonical" href="<?php echo htmlspecialchars($resolvedCanonical); ?>">
     <?php if ($rsBaseUri === '/'): ?>
     <?php foreach ($rsAllLocales as $altCode => $altDef): ?>
-    <link rel="alternate" hreflang="<?php echo htmlspecialchars($altDef['hreflang']); ?>" href="<?php echo htmlspecialchars($canonicalHost . ($altCode === 'en-us' ? '/' : $altDef['urlPrefix'])); ?>">
+    <link rel="alternate" hreflang="<?php echo htmlspecialchars($altDef['hreflang']); ?>" href="<?php echo htmlspecialchars($canonicalHost . ($altCode === 'en-us' ? '/' : ('/?lang=' . rawurlencode($altCode)))); ?>">
     <?php endforeach; ?>
     <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($canonicalHost . '/'); ?>">
     <?php endif; ?>
@@ -717,9 +715,9 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,700;1,400&family=M+PLUS+Rounded+1c:wght@400;700&family=Titillium+Web:wght@400;700&display=swap" rel="stylesheet">
 
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213f" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213g" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213f" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261213g" defer></script>
     <script>
     // =========================================================================
     // CROSS-DOMAIN LANGUAGE PREFERENCE SYNC (`raggiesoft.com` <-> `valdaura.` <-> `pieralta.`)
@@ -805,19 +803,16 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
             }
         }
 
-        // 3. Cross-Tab & BFCache Live Reconciliation:
+        // 3. Cross-Tab & BFCache Live Reconciliation (Clean Slug-Free URLs):
         //    If the user switches languages on Valdaura, Castèld de Pieralta, or another tab's
-        //    Network Bar and returns to this open `raggiesoft.com` tab, align immediately!
+        //    Network Bar and returns to this open `raggiesoft.com` tab, reload in-place at the
+        //    same clean URL so PHP renders the newly selected language!
         function reconcileWithNetworkCookie() {
             var latest = readCookie();
             if (!latest || !VALID[latest]) return;
             var currentDomLocale = (document.documentElement.getAttribute('data-site-locale') || '').toLowerCase();
             if (currentDomLocale && latest !== currentDomLocale) {
-                var baseSub = stripLocalePrefix(window.location.pathname);
-                var nextPath = (latest === 'en-us')
-                    ? baseSub
-                    : ('/' + latest + (baseSub === '/' ? '' : baseSub));
-                window.location.replace(nextPath + (window.location.search || '') + (window.location.hash || ''));
+                window.location.reload();
             }
         }
 
