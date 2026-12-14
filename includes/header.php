@@ -719,6 +719,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213g" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-settings.js?v=20261214a" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-portal-i18n.js?v=20261214b" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261214a" defer></script>
     <script>
     // =========================================================================
