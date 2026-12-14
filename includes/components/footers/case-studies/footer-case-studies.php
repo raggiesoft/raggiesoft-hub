@@ -84,8 +84,11 @@
                 <h6 class="fw-bold mb-3">Connect</h6>
                 <div class="d-flex justify-content-md-end gap-3">
                     <a href="https://linkedin.com/in/michael-ragsdale-raggiesoft" class="link-secondary fs-5" aria-label="LinkedIn"><i class="ph-duotone ph-linkedin-logo"></i></a>
-                    <a href="mailto:hello@michaelpragsdale.com" class="link-secondary fs-5" aria-label="Email"><i class="ph-duotone ph-envelope"></i></a>
+                    <a href="mailto:hello@michaelpragsdale.com" class="link-secondary fs-5" aria-label="Email (English US only)"><i class="ph-duotone ph-envelope"></i></a>
                 </div>
+                <p class="small text-body-secondary mt-2 mb-0" style="font-size: 0.76rem;">
+                    Email correspondence offered in English (US) only.
+                </p>
             </div>
         </div>
 

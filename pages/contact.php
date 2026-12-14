@@ -187,8 +187,11 @@ $contactPageSchema = [
                 <h1 class="display-4 fw-bold text-uppercase force-text-light force-shadow-heavy mb-2" style="font-family: 'Audiowide', sans-serif;">
                     Signal The Architect
                 </h1>
-                <p class="lead force-text-light fw-semibold force-shadow-medium mx-auto mb-3" style="max-width: 680px;">
+                <p class="lead force-text-light fw-semibold force-shadow-medium mx-auto mb-2" style="max-width: 680px;">
                     Choose your communication channel below.
+                </p>
+                <p class="small force-text-light force-shadow-medium mx-auto mb-3" style="max-width: 680px; opacity: 0.92;">
+                    <i class="ph-duotone ph-globe-hemisphere-west me-1" aria-hidden="true"></i>Please note: Direct email correspondence and reader/app support are offered in <strong>English (US)</strong> only.
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
                     <a href="/contact/faq" class="btn contact-btn-ghost-outline btn-sm rounded-full fw-bold px-3">
@@ -215,8 +218,11 @@ $contactPageSchema = [
                         <p class="force-text-muted mb-3">
                             Reader, listener, or user notes about our <strong>stories</strong>, <strong>original music</strong>, or <strong>desktop apps</strong>?
                         </p>
-                        <p class="small force-text-light fw-semibold mb-4">
+                        <p class="small force-text-light fw-semibold mb-1">
                             hello@michaelpragsdale.com
+                        </p>
+                        <p class="small force-text-muted mb-4" style="font-size: 0.82rem;">
+                            Email contact is offered in English (US) only.
                         </p>
                         <div class="d-grid mt-auto gap-2">
                             <a href="mailto:hello@michaelpragsdale.com?subject=RaggieSoft:%20Project%20Inquiry" class="btn contact-btn-sky btn-lg rounded-full fw-bold">

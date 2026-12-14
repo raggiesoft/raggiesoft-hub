@@ -265,7 +265,8 @@ function rsHubResolveRequestLocale(string $requestUri): string
     $legacyPathLocale = null;
     $cleanUri = $requestUri;
 
-    // 1. Detect and strip any legacy leading `/<locale>` path prefix (`/x-valdauran`, `/fr-ca/about`, `/en-us`, etc.):
+    // 1. Detect and strip any legacy leading `/<locale>` path prefix (`/x-valdauran`, `/fr-ca/about`, `/en-us`, etc.)
+    //    so older bookmarks or external links permanently `301`-redirect to the clean `en-US` canonical path:
     if (preg_match('#^/([a-z]{2}(?:-[a-z]{2})?|x-valdauran)(/.*)?$#i', $requestUri, $m)) {
         $candidate = strtolower($m[1]);
         if (isset($defs[$candidate])) {
@@ -275,30 +276,28 @@ function rsHubResolveRequestLocale(string $requestUri): string
         }
     }
 
-    // 2. Check for explicit `?lang=<code>` query parameter override (intentional language switch!):
-    $rawQueryLang = strtolower(trim((string) ($_GET['lang'] ?? $_GET['locale'] ?? '')));
-    $queryLang = ($rawQueryLang !== '' && isset($defs[$rawQueryLang])) ? $rawQueryLang : null;
-
-    // 3. Check shared `.raggiesoft.com` cookie (`rs_valdaura_locale`):
-    $cookieLang = strtolower(trim((string) ($_COOKIE[RS_HUB_LOCALE_COOKIE] ?? '')));
-    $hasValidCookie = ($cookieLang !== '' && isset($defs[$cookieLang]));
-
-    if ($queryLang !== null) {
-        $activeCode = $queryLang;
-        rsHubPersistSharedCookie($activeCode);
-    } elseif ($hasValidCookie) {
-        $activeCode = $cookieLang;
-    } elseif ($legacyPathLocale !== null) {
-        // First-time visitor arriving via an older shared `/fr-ca` link with no cookie yet:
-        // adopt that language once before redirecting to the clean slug-free URL!
-        $activeCode = $legacyPathLocale;
-        rsHubPersistSharedCookie($activeCode);
-    } else {
-        $activeCode = 'en-us';
-        rsHubPersistSharedCookie($activeCode);
+    // 2. Option 2 Network Language Policy: `raggiesoft.com` is standardized on `en-US`.
+    //    Expire any legacy `.raggiesoft.com` `rs_valdaura_locale` cookie left over from earlier sessions:
+    $activeCode = 'en-us';
+    if (!empty($_COOKIE[RS_HUB_LOCALE_COOKIE]) && PHP_SAPI !== 'cli' && !headers_sent()) {
+        $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+        $hostOnly = preg_replace('/:\d+$/', '', $host);
+        $isRaggiesoftDomain = ($hostOnly === 'raggiesoft.com' || str_ends_with($hostOnly, '.raggiesoft.com'));
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+            || $isRaggiesoftDomain;
+        setcookie(RS_HUB_LOCALE_COOKIE, '', [
+            'expires' => time() - 86400,
+            'path' => '/',
+            'domain' => $isRaggiesoftDomain ? '.raggiesoft.com' : '',
+            'secure' => $isHttps,
+            'httponly' => false,
+            'samesite' => 'Lax',
+        ]);
+        unset($_COOKIE[RS_HUB_LOCALE_COOKIE]);
     }
 
-    // 4. Permanently `301`-redirect any legacy `/<locale>/...` path to the clean slug-free URL:
+    // 3. Permanently `301`-redirect any legacy `/<locale>/...` path to the clean slug-free URL:
     if ($legacyPathLocale !== null && PHP_SAPI !== 'cli' && !headers_sent()) {
         header('Cache-Control: private, no-cache');
         header('Location: ' . $cleanUri, true, 301);
@@ -307,8 +306,8 @@ function rsHubResolveRequestLocale(string $requestUri): string
 
     $GLOBALS['RS_HUB_I18N'] = [
         'code' => $activeCode,
-        'explicitCode' => $queryLang,
-        'hasPreference' => true,
+        'explicitCode' => null,
+        'hasPreference' => false,
         'baseUri' => $cleanUri,
         'urlPrefix' => '',
         'def' => $defs[$activeCode],
