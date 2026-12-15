@@ -124,7 +124,7 @@ if (empty($rsCloudbrookUpdates)) {
             'summary' => 'Standardized RaggieSoft websites and direct email notes on English (US), while keeping our constructed Valdauràn language toggle right at home on Republica de Valdaura and Castèld de Pieralta.',
             'url' => 'https://updates.raggiesoft.com/',
             'date' => 'Dec 14, 2026',
-            'image' => $cdnBaseUrl . '/raggiesoft-books/images/scenes/pieralta/e004-c004-p001-four-cousins-ramparts.jpg',
+            'image' => $cdnBaseUrl . '/raggiesoft-books/images/og/oceanview-archives.jpg',
             'tags' => ['Websites'],
         ],
     ];
@@ -305,7 +305,8 @@ if (empty($rsCloudbrookUpdates)) {
 
     .rs-ed-marquee-media {
         position: relative;
-        aspect-ratio: 16 / 9;
+        display: block;
+        aspect-ratio: 1200 / 630;
         background-color: #0b1120;
         overflow: hidden;
     }
@@ -696,12 +697,14 @@ if (empty($rsCloudbrookUpdates)) {
     <?php /* Two Equal Flagship Doors: (1) Books & Interactive Fiction, (2) Music & Story Cinema */ ?>
     <div class="rs-flagship-grid">
 
-      <?php /* FLAGSHIP DOOR 1: RaggieSoft Book Reader (`https://books.raggiesoft.com/`) */ ?>
+      <?php /* FLAGSHIP DOOR 1: RaggieSoft Book Reader (`https://books.raggiesoft.com/`) — Uses canonical Books OG Image */ ?>
       <article class="rs-ed-marquee-card" aria-labelledby="rs-flagship-books-heading">
         <div class="rs-ed-marquee-media">
           <img
-            src="<?php echo htmlspecialchars($cdnBaseUrl . '/raggiesoft-books/images/scenes/pieralta/e004-c004-p001-four-cousins-ramparts.jpg'); ?>"
-            alt="Ben, Lucy, Maggie, and Grace standing on the sunlit stone ramparts of Castèld de Pieralta overlooking the Alpine Golden Valley"
+            src="<?php echo htmlspecialchars($cdnBaseUrl . '/raggiesoft-books/images/og/oceanview-archives.jpg'); ?>"
+            alt="Ocean View Archives — RaggieSoft Book Reader"
+            width="1200"
+            height="630"
           >
         </div>
         <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
@@ -731,9 +734,9 @@ if (empty($rsCloudbrookUpdates)) {
               </span>
               <i class="ph-bold ph-arrow-right small text-primary flex-shrink-0" aria-hidden="true"></i>
             </a>
-            <a href="https://books.raggiesoft.com/pieralta" class="rs-ed-marquee-door">
+            <a href="https://books.raggiesoft.com/library" class="rs-ed-marquee-door">
               <span class="d-flex align-items-center gap-2">
-                <i class="ph-duotone ph-key text-warning fs-4 flex-shrink-0" aria-hidden="true"></i>
+                <i class="ph-duotone ph-compass text-warning fs-4 flex-shrink-0" aria-hidden="true"></i>
                 <span>
                   <strong class="d-block small text-body"><?php echo htmlspecialchars(rsHubT('editorial.flagshipBooksDoor3Title')); ?></strong>
                   <span class="text-body-secondary" style="font-size: 0.76rem;"><?php echo htmlspecialchars(rsHubT('editorial.flagshipBooksDoor3Sub')); ?></span>
@@ -745,12 +748,14 @@ if (empty($rsCloudbrookUpdates)) {
         </div>
       </article>
 
-      <?php /* FLAGSHIP DOOR 2: The Listening Room & Story Cinema (`https://music.raggiesoft.com/`) */ ?>
+      <?php /* FLAGSHIP DOOR 2: The Listening Room (`https://music.raggiesoft.com/`) — Uses canonical Music OG Image */ ?>
       <article class="rs-ed-marquee-card" aria-labelledby="rs-flagship-music-heading">
         <div class="rs-ed-marquee-media">
           <img
-            src="<?php echo htmlspecialchars($cdnBaseUrl . '/raggiesoft-books/images/scenes/ad-astra/e001-c001-p001-subterranean-silo-alpha.jpg'); ?>"
-            alt="The five-person crew of The Stardust Engine preparing the starship U.S.S. Ad Astra inside Subterranean Launch Silo Alpha"
+            src="<?php echo htmlspecialchars($cdnBaseUrl . '/engine-room-records/images/og/listening-room-og.jpg'); ?>"
+            alt="The Listening Room — Music and Official Music Videos Hub by Engine Room Records"
+            width="1200"
+            height="630"
           >
         </div>
         <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
@@ -780,9 +785,9 @@ if (empty($rsCloudbrookUpdates)) {
               </span>
               <i class="ph-bold ph-arrow-right small text-primary flex-shrink-0" aria-hidden="true"></i>
             </a>
-            <a href="https://music.raggiesoft.com/playlists/ad-astra-evolution" class="rs-ed-marquee-door">
+            <a href="https://music.raggiesoft.com/playlists" class="rs-ed-marquee-door">
               <span class="d-flex align-items-center gap-2">
-                <i class="ph-duotone ph-rocket-launch text-warning fs-4 flex-shrink-0" aria-hidden="true"></i>
+                <i class="ph-duotone ph-playlist text-warning fs-4 flex-shrink-0" aria-hidden="true"></i>
                 <span>
                   <strong class="d-block small text-body"><?php echo htmlspecialchars(rsHubT('editorial.flagshipMusicDoor3Title')); ?></strong>
                   <span class="text-body-secondary" style="font-size: 0.76rem;"><?php echo htmlspecialchars(rsHubT('editorial.flagshipMusicDoor3Sub')); ?></span>
@@ -1010,69 +1015,7 @@ if (empty($rsCloudbrookUpdates)) {
       </div>
     </div>
 
-    <?php /* Part A: Featured Story Cinema Visual Films (3 Widescreen `16:9` Visual Showcases) */ ?>
-    <h3 class="h6 fw-bold text-uppercase text-body-secondary mb-3" style="letter-spacing: 0.05em;">
-      <i class="ph-duotone ph-film-strip text-danger me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.cinemaSubheading')); ?>
-    </h3>
-    <?php
-      $rsCinemaFilms = [
-        [
-          'badge' => '5-Chapter Visual Movie • 42 Min',
-          'title' => 'From Blueprints to the Stars: U.S.S. Ad Astra',
-          'desc' => 'Watch 75 continuous Story Cinema scenes tracing The Stardust Engine from their 1986 farmhouse basement blueprints to deep space.',
-          'href' => 'https://music.raggiesoft.com/playlists/ad-astra-evolution',
-          'img' => $cdnBaseUrl . '/raggiesoft-books/images/scenes/ad-astra/e001-c001-p001-subterranean-silo-alpha.jpg',
-          'alt' => 'The Stardust Engine crew aboard U.S.S. Ad Astra in From Blueprints to the Stars Story Cinema',
-        ],
-        [
-          'badge' => '1987 Broadcast VHS Video',
-          'title' => '“Electric Color” — 1987 Music Television Tape',
-          'desc' => 'Authentic 1987 broadcast VHS edition complete with lower-third television credits, neon stage blinds, and synchronized lyrics.',
-          'href' => 'https://music.raggiesoft.com/the-stardust-engine/1987-electric-color/electric-color',
-          'img' => $cdnBaseUrl . '/raggiesoft-books/images/scenes/stardust-engine/slides-1987-electric-color-vhs/ec87-01-monochrome-blinds-neon-switch-p2-chyron.jpg',
-          'alt' => '1987 Broadcast VHS television frame from The Stardust Engine music video Electric Color',
-        ],
-        [
-          'badge' => '1990s 35mm Film Story Cinema',
-          'title' => '“Brother’s Keeper” — 1990s 35mm Photo Reel',
-          'desc' => 'Warm acoustic spotlight flashing back through ten candid 35mm color-negative prints of Ryan, Cassidy, Holly, Evan, and Tyler.',
-          'href' => 'https://music.raggiesoft.com/the-stardust-engine/2008-our-own-frequency/brother-s-keeper',
-          'img' => $cdnBaseUrl . '/raggiesoft-books/images/scenes/stardust-engine/slides-1990-brothers-keeper/bk08-00-middle-aged-studio-intro.jpg',
-          'alt' => 'Ryan on acoustic guitar in his manual wheelchair beside Cassidy at the grand piano introducing Brother’s Keeper',
-        ],
-      ];
-    ?>
-    <div class="rs-cinema-grid">
-      <?php foreach ($rsCinemaFilms as $film): ?>
-        <a href="<?php echo htmlspecialchars($film['href']); ?>" class="rs-cinema-card">
-          <div style="position: relative; aspect-ratio: 16 / 9; background-color: #0b1120; overflow: hidden;">
-            <img
-              src="<?php echo htmlspecialchars($film['img']); ?>"
-              alt="<?php echo htmlspecialchars($film['alt']); ?>"
-              loading="lazy"
-              style="width: 100%; height: 100%; object-fit: cover; display: block;"
-            >
-          </div>
-          <div class="p-3 p-md-4 d-flex flex-column justify-content-between gap-2 flex-grow-1">
-            <div>
-              <span class="rs-cinema-badge mb-2">
-                <i class="ph-fill ph-play-circle" aria-hidden="true"></i><?php echo htmlspecialchars($film['badge']); ?>
-              </span>
-              <strong class="d-block fw-bold text-body mb-1" style="font-size: 0.98rem; line-height: 1.35;"><?php echo htmlspecialchars($film['title']); ?></strong>
-              <p class="small text-body-secondary mb-0" style="line-height: 1.55;"><?php echo htmlspecialchars($film['desc']); ?></p>
-            </div>
-            <span class="small fw-bold text-primary mt-1">
-              Watch in The Listening Room <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-            </span>
-          </div>
-        </a>
-      <?php endforeach; ?>
-    </div>
-
-    <?php /* Part B: All 8 Original Bands on Engine Room Records (`4x2` Grid) */ ?>
-    <h3 class="h6 fw-bold text-uppercase text-body-secondary mb-3" style="letter-spacing: 0.05em;">
-      <i class="ph-duotone ph-disc text-primary me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.bandsSubheading')); ?>
-    </h3>
+    <?php /* All Original Bands on Engine Room Records (`4x2` Evergreen Artist OG Grid) */ ?>
     <?php
       $rsBands = [
         [
