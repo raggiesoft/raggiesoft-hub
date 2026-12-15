@@ -1,12 +1,12 @@
 {
   "/": {
     "view": "pages/home",
-    "title": "Welcome to RaggieSoft.com | Michael Ragsdale",
+    "title": "RaggieSoft | Original Novels, Music & Story Cinema",
     "showSidebar": false,
-    "ogTitle": "RaggieSoft | Stories, Original Music & Apps",
-    "ogDescription": "Explore free full-length novels, original albums with synced lyrics, and account-free desktop apps across the RaggieSoft creative network.",
+    "ogTitle": "RaggieSoft | Original Novels, Music & Story Cinema",
+    "ogDescription": "Read 35 free full-length novels, stream 300+ original songs with sing-along lyrics and Story Cinema films, and explore companion worlds across RaggieSoft.",
     "ogImage": "/raggiesoft-corporate/images/og/raggiesoft-hub-og.jpg",
-    "ogImageAlt": "RaggieSoft — Independent Stories, Original Music, and Software in the Cosmos"
+    "ogImageAlt": "RaggieSoft — Original Novels, Music, Story Cinema, and Companion Worlds by Michael Ragsdale"
   },
   "/contact": {
     "view": "pages/contact",

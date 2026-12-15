@@ -126,7 +126,7 @@ $css_load_queue = [
     $cdn_root . "/common/vendor/daisyui/themes.css",
     $path_grid,
     $cdn_root . "/common/css/raggiesoft-logo.css",
-    $cdn_root . "/common/css/raggiesoft-network.css?v=20261214a",
+    $cdn_root . "/common/css/raggiesoft-network.css?v=20261214f",
     $cdn_root . "/common/css/raggiesoft-settings.css?v=20261214a"
 ];
 
@@ -968,7 +968,7 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
         <script src="<?php echo $cdn_root; ?>/common/js/glowing-galaxy.js"></script>
     <?php endif; ?>
     <?php /* WCAG 2.1 AA Bypass Block (Criterion 2.4.1): Invisible until focused with the `Tab` key, letting keyboard & screen-reader users jump straight past the global navbars to `<main id="main-content">` */ ?>
-    <a href="#main-content" class="visually-hidden-focusable p-3 m-2 bg-primary text-white rounded position-absolute start-0 top-0 z-3 text-decoration-none fw-bold">
+    <a href="#main-content" class="rs-skip-link visually-hidden-focusable" style="z-index: 10000;">
         <?php echo htmlspecialchars(rsHubT('meta.skipToMain')); ?>
     </a>
     
