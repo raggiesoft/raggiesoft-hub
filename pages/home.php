@@ -683,7 +683,7 @@ if (empty($rsCloudbrookUpdates)) {
       <a href="https://music.raggiesoft.com/" class="btn btn-error fw-bold px-4">
         <i class="ph-duotone ph-headphones me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.ctaMusic')); ?>
       </a>
-      <a href="https://music.raggiesoft.com/videos" class="btn btn-neutral btn-outline fw-bold px-3">
+      <a href="https://music.raggiesoft.com/story-cinema" class="btn btn-neutral btn-outline fw-bold px-3">
         <i class="ph-duotone ph-film-strip me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.ctaCinema')); ?>
       </a>
       <a href="#shelf-worlds" class="btn btn-neutral btn-outline fw-bold px-3">
@@ -753,7 +753,7 @@ if (empty($rsCloudbrookUpdates)) {
         <div class="rs-ed-marquee-media">
           <img
             src="<?php echo htmlspecialchars($cdnBaseUrl . '/engine-room-records/images/og/listening-room-og.jpg'); ?>"
-            alt="The Listening Room — Music and Official Music Videos Hub by Engine Room Records"
+            alt="The Listening Room — Music and Story Cinema Hub by Engine Room Records"
             width="1200"
             height="630"
           >
@@ -775,7 +775,7 @@ if (empty($rsCloudbrookUpdates)) {
               </span>
               <i class="ph-bold ph-arrow-right small text-primary flex-shrink-0" aria-hidden="true"></i>
             </a>
-            <a href="https://music.raggiesoft.com/videos" class="rs-ed-marquee-door">
+            <a href="https://music.raggiesoft.com/story-cinema" class="rs-ed-marquee-door">
               <span class="d-flex align-items-center gap-2">
                 <i class="ph-duotone ph-film-strip text-primary fs-4 flex-shrink-0" aria-hidden="true"></i>
                 <span>
@@ -1006,7 +1006,7 @@ if (empty($rsCloudbrookUpdates)) {
         <a href="https://music.raggiesoft.com/" class="btn btn-error btn-sm fw-bold">
           <i class="ph-duotone ph-headphones me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.shelfMusicCta')); ?>
         </a>
-        <a href="https://music.raggiesoft.com/videos" class="btn btn-primary btn-sm fw-bold">
+        <a href="https://music.raggiesoft.com/story-cinema" class="btn btn-primary btn-sm fw-bold">
           <i class="ph-duotone ph-film-strip me-1" aria-hidden="true"></i><?php echo htmlspecialchars(rsHubT('editorial.shelfMusicVideosCta')); ?>
         </a>
         <a href="https://engineroom.raggiesoft.com/" class="btn btn-neutral btn-outline btn-sm fw-semibold">
