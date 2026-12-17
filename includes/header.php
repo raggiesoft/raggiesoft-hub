@@ -712,9 +712,8 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
     <?php /* `defer` downloads scripts in parallel without blocking HTML parsing, executing them once the DOM is built */ ?>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/elara-spa.js?v=20261213g" defer></script>
     <script src="<?php echo $cdnBaseUrl; ?>/common/js/hero-image.js?v=20261029h" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-settings.js?v=20261214e" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-portal-i18n.js?v=20261214e" defer></script>
-    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261214e" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-settings.js?v=20261216a" defer></script>
+    <script src="<?php echo $cdnBaseUrl; ?>/common/js/raggiesoft-network.js?v=20261216a" defer></script>
     <script>
     // =========================================================================
     // LEGACY `?lang=` QUERY SCRUBBER & `rs_valdaura_locale` CLEANUP (`en-US`)
@@ -1227,11 +1226,6 @@ if (isset($customPageAssets) && is_array($customPageAssets)) {
                     include $currentHeaderMenu;
                 } else {
                     include ROOT_PATH . '/includes/components/headers/header-default.php';
-                }
-                // Inject the universal 9-flag Hub Language Picker right alongside the active section nav:
-                $rsLocalePickerPartial = ROOT_PATH . '/includes/components/navigation/hub-locale-picker.php';
-                if (file_exists($rsLocalePickerPartial)) {
-                    include $rsLocalePickerPartial;
                 }
             ?>
           </div>
