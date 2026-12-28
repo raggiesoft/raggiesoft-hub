@@ -115,9 +115,14 @@ if (!headers_sent()) {
 // Permanently` redirect (`header('Location: ...', true, 301)`) followed by `exit`
 // so browsers and search engines update their links automatically.
 
-// Preserve any incoming query parameters (e.g., ?artist=fractured-prisms&album=...&track=... for DSP verification)
-// `$_SERVER['QUERY_STRING']` holds the raw string after `?` in the incoming URL.
-$qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
+// Preserve any incoming query parameters (e.g., ?artist=fractured-prisms&album=...&track=... for DSP verification).
+// SECURITY HARDENING: Strip ASCII control characters (`\x00`–`\x1F`, `\x7F`) and cap raw query string
+// length at 1024 bytes so malformed control sequences or oversized query payloads cannot propagate
+// across `Location:` redirect headers.
+$clean_query_string = isset($_SERVER['QUERY_STRING'])
+    ? substr(preg_replace('/[\x00-\x1F\x7F]+/', '', (string) $_SERVER['QUERY_STRING']), 0, 1024)
+    : '';
+$qs = $clean_query_string !== '' ? '?' . $clean_query_string : '';
 
 // Redirect legacy DSP verification paths to the Engine Room Records subdomain:
 if ($request_uri === '/dsp-verification' || $request_uri === '/dsp-verification.php' || $request_uri === '/pages/engine-room/dsp-verification.php') {
@@ -229,12 +234,16 @@ $defaultTheme = $settings['defaultTheme'] ?? 'light';
 // Start from `$settings['defaults']` (which defaults `view` to `errors/404` and
 // `showSidebar` to `false`) and compute full absolute URLs for `ogImage`, `ogUrl`,
 // and `navbarBrandLogo` so every page has valid social-sharing tags out of the box.
+// SECURITY HARDENING: Validate `$_SERVER['HTTP_HOST']` against an explicit hostname
+// pattern so a spoofed `Host:` header can never poison `og:url` metadata.
+$raw_http_host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? 'raggiesoft.com'));
+$safe_http_host = preg_match('/^(?:[a-z0-9-]+\.)*raggiesoft\.com$/', $raw_http_host) ? $raw_http_host : 'raggiesoft.com';
 $defaults = array_merge($settings['defaults'], [
     'title' => $siteName, 
     'theme' => $defaultTheme,
     'site' => $projectSlug,
     'ogImage' => $cdnBaseUrl . ($settings['defaults']['ogImage'] ?? ''),
-    'ogUrl' => "https://" . $_SERVER['HTTP_HOST'] . $request_uri,
+    'ogUrl' => "https://" . $safe_http_host . $request_uri,
     'navbarBrandLogo' => $cdnBaseUrl . ($settings['defaults']['navbarBrandLogo'] ?? '')
 ]);
 
