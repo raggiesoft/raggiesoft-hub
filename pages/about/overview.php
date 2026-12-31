@@ -16,7 +16,7 @@
  *   - Layer 1 ("The Origin"): Milestones from 1997 websites through 2026's
  *     Listening Room & RaggieSoft Book Reader.
  *   - Layer 2 ("Creative Imprints"): Ocean View Archives, Engine Room Records,
- *     The Listening Room, RaggieSoft Book Reader, and CC BY-SA 4.0 open culture.
+ *     RaggieSoft Engine Room, RaggieSoft Book Reader, and CC BY-SA 4.0 open culture.
  *   - Layer 3 ("Network Entities"): 4 glassmorphism cards linking to `/about/family`,
  *     `/about/stardust-engine`, `/about/aethel`, and `/about/engine-room`, plus
  *     a Governance bar (`Licenses`, `Privacy`, `Terms`, `Cosmic Dedication`).
@@ -125,7 +125,7 @@ $imagesJson = htmlspecialchars(json_encode($heroImages), ENT_QUOTES, 'UTF-8');
                             </div>
                             <div class="d-flex">
                                 <span class="fw-bold text-warning me-3" style="min-width: 40px;">2026</span>
-                                <span>Launched The Listening Room and RaggieSoft Book Reader.</span>
+                                <span>Launched RaggieSoft Engine Room and RaggieSoft Book Reader.</span>
                             </div>
                         </div>
                     </div>
@@ -148,7 +148,7 @@ $imagesJson = htmlspecialchars(json_encode($heroImages), ENT_QUOTES, 'UTF-8');
                             <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>Ocean View Archives (Novels &amp; Stories)</li>
                             <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>RaggieSoft Story Crossroads (Interactive Novels)</li>
                             <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>Engine Room Records (Original Music)</li>
-                            <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>The Listening Room (Streaming &amp; Lyrics)</li>
+                            <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>RaggieSoft Engine Room (Streaming &amp; Lyrics)</li>
                             <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>RaggieSoft Book Reader &amp; Backstage</li>
                             <li class="mb-1"><i class="ph-duotone ph-check text-primary me-2"></i>The Uncharted Waystation (Universe Compass)</li>
                             <li><i class="ph-duotone ph-check text-primary me-2"></i>Creative Commons (CC BY-SA 4.0)</li>

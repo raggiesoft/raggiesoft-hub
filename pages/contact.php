@@ -248,7 +248,7 @@ $contactPageSchema = [
                             <span class="badge rounded-pill bg-secondary bg-opacity-50 border border-secondary px-3 py-1">Storefront Coming Soon</span>
                         </div>
                         <p class="force-text-muted mb-4">
-                            Our merchandise and digital archive shop is currently in <strong>Coming Soon</strong> mode while all full albums stream free in High Quality on <a href="https://music.raggiesoft.com" class="force-text-light fw-bold">The Listening Room</a>. Need help with an earlier order?
+                            Our merchandise and digital archive shop is currently in <strong>Coming Soon</strong> mode while all full albums stream free in High Quality on <a href="https://music.raggiesoft.com" class="force-text-light fw-bold">RaggieSoft Engine Room</a>. Need help with an earlier order?
                         </p>
                         <div class="d-grid mt-auto gap-2">
                             <a href="https://store.raggiesoft.com/contact" class="btn contact-btn-blue btn-lg rounded-full fw-bold">

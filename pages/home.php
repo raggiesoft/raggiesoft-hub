@@ -20,7 +20,7 @@
  *          Novels, Music, Story Cinema, Companion Worlds, and Desktop Apps.
  *        - Twin Flagship Cards place **RaggieSoft Book Reader**
  *          (`https://books.raggiesoft.com/` — 35 volumes, ~4M words) and
- *          **The Listening Room & Story Cinema** (`https://music.raggiesoft.com/`
+ *          **RaggieSoft Engine Room & Story Cinema** (`https://music.raggiesoft.com/`
  *          — 8 original bands, 300+ songs, sing-along lyrics, and visual films)
  *          side by side with equal visual weight.
  *     2. Slim Creator Portfolio, Catalog Registry & Software Suite Bar, plus
@@ -748,12 +748,12 @@ if (empty($rsCloudbrookUpdates)) {
         </div>
       </article>
 
-      <?php /* FLAGSHIP DOOR 2: The Listening Room (`https://music.raggiesoft.com/`) — Uses canonical Music OG Image */ ?>
+      <?php /* FLAGSHIP DOOR 2: RaggieSoft Engine Room (`https://music.raggiesoft.com/`) — Uses canonical Music OG Image */ ?>
       <article class="rs-ed-marquee-card" aria-labelledby="rs-flagship-music-heading">
         <div class="rs-ed-marquee-media">
           <img
             src="<?php echo htmlspecialchars($cdnBaseUrl . '/engine-room-records/images/og/listening-room-og.jpg'); ?>"
-            alt="The Listening Room — Music and Story Cinema Hub by Engine Room Records"
+            alt="RaggieSoft Engine Room — Music and Story Cinema Hub by Engine Room Records"
             width="1200"
             height="630"
           >
@@ -1384,8 +1384,8 @@ if (empty($rsCloudbrookUpdates)) {
           ]
         ],
         [
-          'imgSrc' => $cdnBaseUrl . '/raggiesoft-launcher/images/og-launcher.jpg',
-          'imgAlt' => 'RaggieSoft Launcher — Calm Desktop Home for Book Reader, The Listening Room, Backstage, and StoreTrainer',
+          'imgSrc' => $cdnBaseUrl . '/raggiesoft-launcher/images/og-launcher.jpg?v=20261231b',
+          'imgAlt' => 'RaggieSoft Launcher — Calm Desktop Home for Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer',
           'fallbackText' => 'RaggieSoft Launcher',
           'aspectRatio' => '16:9',
           'badge' => rsHubT('spokes.appsBadge'),

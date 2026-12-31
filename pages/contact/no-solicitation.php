@@ -189,7 +189,7 @@ $noSolicitationSchema = [
                 </div>
 
                 <p class="ns-text-muted mb-3" style="line-height: 1.7;">
-                    Whether you came across our novels on <a href="https://books.raggiesoft.com" class="ns-inline-link">RaggieSoft Book Reader</a>, our original albums in <a href="https://music.raggiesoft.com" class="ns-inline-link">The Listening Room</a>, or our desktop applications on <a href="https://launcher.raggiesoft.com" class="ns-inline-link">RaggieSoft Launcher</a> and <a href="https://raggiesoftstudio.com" class="ns-inline-link">RaggieSoft Studio</a>, here is our standing reply to unsolicited marketing and audit pitches:
+                    Whether you came across our novels on <a href="https://books.raggiesoft.com" class="ns-inline-link">RaggieSoft Book Reader</a>, our original albums in <a href="https://music.raggiesoft.com" class="ns-inline-link">RaggieSoft Engine Room</a>, or our desktop applications on <a href="https://launcher.raggiesoft.com" class="ns-inline-link">RaggieSoft Launcher</a> and <a href="https://raggiesoftstudio.com" class="ns-inline-link">RaggieSoft Studio</a>, here is our standing reply to unsolicited marketing and audit pitches:
                 </p>
 
                 <blockquote id="stock-solicitation-reply-text" class="ns-stock-quote p-3 p-md-4 rounded-3 mb-4"><?php echo htmlspecialchars($stockSolicitationReply, ENT_QUOTES, 'UTF-8'); ?></blockquote>

@@ -36,7 +36,7 @@
  * Agreement governing RaggieSoft.com and all associated subdomains and
  * properties operated by Michael P. Ragsdale:
  *   - raggiesoft.com (RaggieSoft Hub)
- *   - music.raggiesoft.com (The Listening Room)
+ *   - music.raggiesoft.com (RaggieSoft Engine Room)
  *   - books.raggiesoft.com (RaggieSoft Book Reader)
  *   - engineroom.raggiesoft.com / engineroom-records.com (Engine Room Records)
  *   - stardust.raggiesoft.com / thestardustengine.com (The Stardust Engine)

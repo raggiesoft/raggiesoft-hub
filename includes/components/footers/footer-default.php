@@ -93,7 +93,7 @@
                     <li class="nav-item mb-2"><a href="https://crossroads.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Story Crossroads</a></li>
                     <li class="nav-item mb-2"><a href="https://cedarrun.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Cedar Run</a></li>
                     <li class="nav-item mb-2"><a href="https://backstage.raggiesoft.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Backstage</a></li>
-                    <li class="nav-item mb-2"><a href="https://music.raggiesoft.com/" class="nav-link p-0 text-body-secondary">The Listening Room</a></li>
+                    <li class="nav-item mb-2"><a href="https://music.raggiesoft.com/" class="nav-link p-0 text-body-secondary">RaggieSoft Engine Room</a></li>
                     <li class="nav-item mb-2"><a href="https://lore.raggiesoft.com/" class="nav-link p-0 text-body-secondary">Lore Encyclopedia</a></li>
                     <li class="nav-item mt-3"><a href="https://engineroom.raggiesoft.com/jessica-miller-center" class="nav-link p-0 text-primary fw-bold"><i class="ph-duotone ph-person-arms-spread me-1"></i> <?php echo htmlspecialchars(rsHubT('footer.accessibility')); ?></a></li>
                 </ul>

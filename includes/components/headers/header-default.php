@@ -15,7 +15,7 @@
  *   - Home (`/`)
  *   - The Architect (`michaelpragsdale.com`, Studio Family, Operational Case Studies, Contact)
  *   - Creative Works (Engine Room Records, Music Catalog Registry, Stardust Engine,
- *     The Listening Room, Ocean View Archives, Ad Astra Book, Lore Encyclopedia,
+ *     RaggieSoft Engine Room, Ocean View Archives, Ad Astra Book, Lore Encyclopedia,
  *     Nebulae Caelum-IV, and In Memoriam)
  *   - RaggieSoft Media (`corporate.raggiesoft.com`, Licensing, Open Source Projects, StoreTrainer)
  *   - Mission Profile (`/about`), In Memoriam (`/in-memoriam`), and Contact (`/contact`).
@@ -157,7 +157,7 @@ $isContact     = str_starts_with($request_uri, '/contact');
       </li>
       <li>
         <a href="https://music.raggiesoft.com/">
-          <i class="ph-duotone ph-vinyl-record text-warning" aria-hidden="true"></i> The Listening Room
+          <i class="ph-duotone ph-vinyl-record text-warning" aria-hidden="true"></i> RaggieSoft Engine Room
         </a>
       </li>
       <li><hr class="my-1 border-base-300"></li>
