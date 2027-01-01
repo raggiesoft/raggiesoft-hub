@@ -300,7 +300,7 @@ function rsHubTranslations(): array
             'musicBadge' => 'Original Music & Lyrics',
             'musicTitle' => 'Stream Music & Lyrics',
             'musicDesc' => 'Stream full albums across seven original bands—from 1980s synth-rock to acoustic folk and winter symphonies—with synchronized sing-along lyrics in RaggieSoft Engine Room.',
-            'musicBtn' => 'Open Listening Room',
+            'musicBtn' => 'Open Engine Room',
             'musicSec1' => 'Meet All 7 Bands',
             'musicSec2' => 'Stardust Engine',
             'appsBadge' => 'Desktop App Suite',
