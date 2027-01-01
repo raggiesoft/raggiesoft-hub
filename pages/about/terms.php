@@ -128,7 +128,7 @@
                             <div>
                                 <h3 class="h5 fw-bold mb-1">A. Source Code &amp; Software Applications: MIT License</h3>
                                 <p class="small text-body-secondary mb-0">
-                                    All software and web applications published by Michael P. Ragsdale on this Network are licensed under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer"><strong>MIT License</strong></a>. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, provided that the original copyright notice (<code>Copyright &copy; 2026 Michael P. Ragsdale / RaggieSoft Media</code>) and permission notice are included in all copies or substantial portions of the software.
+                                    All software and web applications published by Michael P. Ragsdale on this Network are licensed under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer"><strong>MIT License</strong></a>. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, provided that the original copyright notice (<code>Copyright &copy; 2008&ndash;<?php echo date("Y"); ?> Michael P. Ragsdale / RaggieSoft Media</code>) and permission notice are included in all copies or substantial portions of the software.
                                 </p>
                             </div>
                         </div>
