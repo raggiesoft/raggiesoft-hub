@@ -172,7 +172,7 @@
                                 </li>
                                 <li class="list-group-item bg-transparent border-0 text-body-emphasis">
                                     <i class="ph-duotone ph-caret-right text-primary me-2" aria-hidden="true"></i>
-                                    <strong>Open Culture by Default:</strong> Creative works are published free without paywalls under <strong>CC BY-SA 4.0</strong>,<sup class="ai-cite-sup"><a href="#source-2" id="cite-ref-2" class="ai-cite-ref" aria-label="Jump to source 2">[2]</a></sup> and software source code under the <strong>MIT License</strong>.<sup class="ai-cite-sup"><a href="#source-3" id="cite-ref-3" class="ai-cite-ref" aria-label="Jump to source 3">[3]</a></sup>
+                                    <strong>Open Culture by Default:</strong> Novels, song lyrics, studio prompt sheets, and 128 kbps MP3 Community Editions are published free without paywalls under <strong>CC BY-SA 4.0</strong>,<sup class="ai-cite-sup"><a href="#source-2" id="cite-ref-2" class="ai-cite-ref" aria-label="Jump to source 2">[2]</a></sup> and software source code under the <strong>MIT License</strong>.<sup class="ai-cite-sup"><a href="#source-3" id="cite-ref-3" class="ai-cite-ref" aria-label="Jump to source 3">[3]</a></sup>
                                 </li>
                             </ul>
                         </div>
@@ -272,7 +272,7 @@
                                 <strong class="text-body-emphasis">Creative Commons Corporation (2013).</strong>
                                 <em>Attribution-ShareAlike 4.0 International Public License (CC BY-SA 4.0).</em>
                                 <span class="d-block mt-1">
-                                    Governs free open-culture reading and sharing across RaggieSoft narratives and music alongside our <a href="https://corporate.raggiesoft.com/licensing" class="ai-suite-inline-link">Licensing Overview</a>.
+                                    Governs free open-culture reading and sharing across RaggieSoft narratives, song lyrics, studio prompt sheets, and 128 kbps MP3 Community Edition music archives alongside our <a href="https://corporate.raggiesoft.com/licensing" class="ai-suite-inline-link">Two-Tier Licensing Overview</a>.
                                     <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="ai-suite-inline-link ms-1" target="_blank" rel="noopener noreferrer">Creative Commons License Deed &#8599;</a>
                                     <a href="#cite-ref-2" class="ai-cite-backlink" aria-label="Back to text for source 2">&#8617; Back to text</a>
                                 </span>
